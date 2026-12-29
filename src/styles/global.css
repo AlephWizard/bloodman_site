@@ -1,0 +1,65 @@
+/* Valeurs provisoires, à remplacer par celles de la maquette Figma. */
+:root {
+  --couleur-fond: #111;
+  --couleur-texte: #f2f2f2;
+  --couleur-texte-discret: #b3b3b3;
+  --police: system-ui, sans-serif;
+  --espace: 1.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: var(--police);
+  line-height: 1.5;
+  text-align: center;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--espace);
+}
+
+h1 {
+  margin: 0;
+}
+
+.logo {
+  display: block;
+  width: min(100%, 35rem);
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Le fichier du logo est noir, on l'affiche en clair sur le fond sombre. */
+.logo path {
+  fill: var(--couleur-texte);
+}
+
+main p {
+  margin: 1rem 0 0;
+  font-size: 1.25rem;
+}
+
+footer {
+  padding: var(--espace);
+  color: var(--couleur-texte-discret);
+  font-size: 0.875rem;
+}
+
+footer p {
+  max-width: 45rem;
+  margin: 0 auto;
+}

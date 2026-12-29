@@ -1,0 +1,31 @@
+---
+// Page d'attente provisoire, en attendant la maquette Figma.
+import '../styles/global.css';
+import Logo from '../assets/bloodman.svg';
+
+const accroche = 'Le jeu de rôle au D100 arrive bientôt.';
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bloodman</title>
+    <meta name="description" content={accroche} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <h1><Logo class="logo" role="img" aria-label="Bloodman" /></h1>
+      <p>{accroche}</p>
+    </main>
+    <footer>
+      <p>
+        © Bloodman. Tous droits réservés. Les textes, illustrations et univers
+        présents dans ce dépôt ne peuvent pas être réutilisés sans autorisation.
+      </p>
+    </footer>
+  </body>
+</html>

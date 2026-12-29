@@ -1,0 +1,13 @@
+# Fichiers générés
+node_modules/
+dist/
+.astro/
+
+# Secrets, à ne jamais publier
+.env
+.env.*
+
+# Journaux et fichiers système
+*.log
+.DS_Store
+Thumbs.db
