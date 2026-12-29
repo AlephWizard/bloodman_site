@@ -84,6 +84,9 @@ const donnees = { '@context': 'https://schema.org', '@type': 'WebPage', name: te
   .regles :global(h3) { margin-top: 2.25rem; font-size: 1.25rem; color: var(--rouge); }
   .regles :global(h3 > .icone) { margin-right: 0.45em; }
   .regles :global(h4) { margin: 1.75rem 0 0; font: 700 1.0625rem/1.3 var(--police-titre); }
+  /* Détails d'une méthode, décalés sous elle */
+  .regles :global(h5) { margin: 1.5rem 0 0; font: 700 1rem/1.3 var(--police-titre); color: var(--rouge); }
+  .corps > :global(h5), .corps > :global(h5 ~ p) { margin-left: clamp(0.75rem, 3vw, 1.75rem); }
   .corps { padding-top: 1.25rem; }
   .corps > :global(h3:first-child) { margin-top: 0.75rem; }
   .corps > :global(p), .corps > :global(ul) { margin-top: 0.9rem; }

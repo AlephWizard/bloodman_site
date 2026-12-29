@@ -7,5 +7,5 @@
   { "code": "ADR", "nom": "Adresse", "icone": "hand", "texte": "Couvre la dextérité, la précision gestuelle, la minutie et la subtilité des mouvements." },
   { "code": "PER", "nom": "Perception", "icone": "eye", "texte": "Renvoie aux capacités d'observation, d'intuition et de vigilance." },
   { "code": "SOC", "nom": "Social", "icone": "comments", "texte": "Influence les interactions humaines à travers le charisme, la diplomatie, l'influence et la manipulation." },
-  { "code": "SAV", "nom": "Savoir", "icone": "book", "texte": "Concerne les connaissances, l'érudition, l'intelligence et la capacité de raisonnement." }
+  { "code": "SAV", "nom": "Savoir", "icone": "book", "texte": "Concerne les connaissances, l'érudition, l'intelligence et la capacité de raisonnement via l'archétype." }
 ]

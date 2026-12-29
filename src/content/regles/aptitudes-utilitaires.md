@@ -28,7 +28,7 @@ Vous regagnez toujours le double de PV en cas de repos, de soins ou de soins mag
 
 ### Connaissance perdue
 
-Vous avez eu connaissance des technologies du passé (du siècle dernier). Vous savez les reconnaître ou les utiliser…
+Vous avez eu connaissance des technologies du passé. Vous savez les reconnaître ou les utiliser…
 
 ### Costaud
 
@@ -56,7 +56,7 @@ Une fois par session de jeu, vous pouvez relancer gratuitement un jet de dé rat
 
 ### Encouragement (améliorable)
 
-Par vos mots ou votre musique (hors action), vous insufflez du courage à une seule cible. Pendant une heure, elle bénéficie d'un bonus de +4 % à une caractéristique de son choix. Vous ne pouvez utiliser cette aptitude qu'une seule fois par heure.
+Par vos mots ou votre musique (hors action), vous insufflez du courage à une cible. Pendant une heure, elle bénéficie d'un bonus de +4 % à une caractéristique de son choix.
 
 ### Esquive parfaite (améliorable)
 
@@ -68,7 +68,7 @@ Choisissez une aptitude améliorable que vous maîtrisez. Chaque fois que vous l
 
 ### Familier (améliorable)
 
-Vous avez un compagnon animal fidèle, sensible à vos émotions et qui obéit à vos ordres. Il peut suivre une piste, vous alerter, attaquer (1D4 dégâts) ou vous porter si sa taille le permet. Il vous suit sauf si vous choisissez de le laisser (à signaler au MJ). Il a 1 PV, mais vous pouvez encaisser ses dégâts à sa place. Ses caractéristiques sont fixées par le MJ. À chaque gain d'un point de caractéristique, vous pouvez l'utiliser pour améliorer votre compagnon à votre place.
+Vous avez un compagnon animal, sensible à vos émotions et qui obéit à vos ordres. Il peut vous alerter, attaquer (1D4 dégâts) ou vous porter si sa taille le permet. Il vous suit sauf si vous choisissez de le laisser (à signaler au MJ). Il a 1 PV, mais vous pouvez encaisser ses dégâts à sa place. Ses caractéristiques sont fixées par le MJ. À chaque gain d'un point de caractéristique, vous pouvez l'utiliser pour améliorer votre compagnon à votre place.
 
 ### Grosse tête (améliorable)
 

@@ -24,14 +24,17 @@ for (const [fichier, nom] of [
   ['cover_vikings.jpg', 'ragnarok.webp'],
   ['cover_terre_mutante.jpg', 'terre-mutante.webp'],
 ]) {
-  await enregistrer(sharp(source + fichier).resize({ width: 2800 }), nom);
+  await enregistrer(sharp(source + fichier).resize({ width: 2400 }), nom);
 }
 
 // Manuel de base, sans les textes de la publicité
 const manuel = await sharp(source + 'pub_bloodman_livret_base.jpg')
   .composite([cache(200, 200, 1200, 600), cache(200, 1480, 520, 1400), cache(800, 2700, 900, 140)])
   .toBuffer();
-await enregistrer(sharp(manuel).resize({ width: 2800 }), 'bloodman.webp');
+await enregistrer(sharp(manuel).resize({ width: 2400 }), 'bloodman.webp');
+
+// La table des matières du livret. Le fond gris clair devient blanc, comme la page.
+await enregistrer(sharp(source + 'pub_inter_livret_bloodman.jpg').resize({ width: 1800 }).linear(1.07, 0), 'table-des-matieres.webp');
 
 // Le cœur gravé de la première page du manuel, en blanc sur fond transparent
 const zone = { left: 290, top: 400, width: 380, height: 610 };

@@ -1,4 +1,4 @@
-Le temps de jeu accumulé, appelé « **XP Voyage** », se mesure en Points d'Expérience (XP), qui sont utilisés pour améliorer les aptitudes des personnages joueurs. Ils sont attribués à la fin de chaque scénario en récompense du temps passé et des actions menées par les joueurs.
+Le temps de jeu accumulé, appelé « **XP Voyage** », se mesure en Points d'Expérience (XP), qui sont utilisés pour améliorer les aptitudes des personnages joueurs. Ils sont attribués à la fin de chaque séance en récompense du temps passé et des actions menées par les joueurs.
 
 ### Attribution par le MJ
 
@@ -12,7 +12,6 @@ Le temps de jeu accumulé, appelé « **XP Voyage** », se mesure en Points d'Ex
 
 | Coût | Effet |
 | --- | --- |
-| 1 XP | Ajouter **1 point d'armure** à un véhicule non vivant. |
 | 2 XP | Augmenter de **3 points** l'une des caractéristiques de votre compagnon (familier, PNJ, etc.). |
 | 3 XP | Augmenter de **1 point** l'une de vos caractéristiques, sans test d'expérience. |
 | 4 XP | Améliorer une aptitude ou un pouvoir que vous possédez, exprimé en %, à condition qu'il soit améliorable. |

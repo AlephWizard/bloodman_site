@@ -4,21 +4,21 @@ Certaines actions nécessitent des tests combinés de **deux caractéristiques s
 
 ### Préparation (action préparée)
 
-Le joueur passe son tour pour préparer une action qu'il pourra déclencher **avant la fin de son prochain tour**. Si elle n'est pas utilisée, elle est perdue.
+Le joueur passe son tour pour préparer une **action complexe** qu'il pourra déclencher **avant la fin de son prochain tour**. Si elle n'est pas utilisée, elle est perdue.
 
 ### Esquiver (action réflexe)
 
-Un joueur peut tenter d'éviter une attaque ou un danger immédiat (projectile, piège, éboulement) avec un **test de MOU**. En cas de réussite, il esquive, mais ne peut effectuer qu'une action simple à son prochain tour de jeu.
+Un joueur peut tenter d'éviter une attaque ou un danger immédiat (projectile, piège, éboulement) avec un **test de MOU**. En cas de réussite, il esquive, mais il ne peut effectuer qu'une action simple à son prochain tour de jeu.
 
-Cette action spécifique peut être utilisée pour d'autres types d'actions urgentes (réflexes). Les règles s'appliquent de la même manière.
+**Cette action spécifique peut être utilisée pour d'autres types d'actions urgentes (réflexes). Les règles s'appliquent de la même manière, avec les caractéristiques concernées (ADR, PHY, etc.).**
 
-### Se mettre à couvert (action enchaînée)
+### Se mettre à couvert (action rapide)
 
-Cette action accompagne votre action simple de mouvement (MOU), mais demande néanmoins un test. S'il est réussi, l'adversaire subit un malus de **-20 %** à son prochain jet de VIS. En cas d'échec, le joueur reste exposé. Si le joueur attaque ou cible hors de son champ de vision, il perd le bonus de couverture.
+Cette action est considérée comme une action simple de mouvement (MOU), mais demande néanmoins un test. S'il est réussi, l'adversaire subit un malus de **-20 %** à son prochain jet de VIS. En cas d'échec, le joueur reste exposé. Si le joueur attaque à distance ou vise une cible hors de son champ de vision, il perd le bonus de couverture.
 
 ### Se désengager (action automatique)
 
-Pour quitter un combat au corps à corps (MEL) sans subir d'attaque surprise, un **test de MOU** est nécessaire. En cas d'échec, l'adversaire bénéficie d'une attaque surprise.
+Pour quitter un combat au corps à corps (MEL) sans subir d'attaque surprise, un **test de MOU** est nécessaire. En cas d'échec, l'adversaire bénéficie d'une [attaque surprise](#attaque-surprise).
 
 ### Dans le temps (actions prolongées)
 

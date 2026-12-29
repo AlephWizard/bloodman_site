@@ -13,7 +13,6 @@
   { "adresse": "combats", "titre": "Combats", "icone": "epees", "groupe": "action" },
   { "adresse": "etats", "titre": "Les états", "icone": "droplet", "groupe": "action" },
   { "adresse": "distances", "titre": "Distances", "icone": "ruler-horizontal", "groupe": "action" },
-  { "adresse": "course-poursuite", "titre": "Course-poursuite", "icone": "car-side", "groupe": "action" },
   { "adresse": "experience", "titre": "Expérience", "icone": "arrow-trend-up", "groupe": "progression" },
   { "adresse": "aptitudes-de-combat", "titre": "Aptitudes de combat", "icone": "shield-halved", "groupe": "progression" },
   { "adresse": "aptitudes-utilitaires", "titre": "Aptitudes utilitaires", "icone": "toolbox", "groupe": "progression" }

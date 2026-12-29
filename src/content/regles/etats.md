@@ -12,15 +12,17 @@
 
 ### L'état blessé
 
-Lorsque votre personnage atteint **zéro point de vie**, il commence à saigner abondamment, ce qui peut entraîner la perte d'un membre ou de son usage. Cette situation se soigne en utilisant une compresse ou tout autre objet adéquat (potion de vie, remède, pouvoir, etc.).
+Lorsque votre personnage atteint **zéro point de vie**, il commence à saigner abondamment, ce qui peut entraîner la perte d'un membre ou de l'usage de son corps. Cette situation est problématique, mais elle peut être soignée en utilisant un objet adéquat (potion de vie, remède, pouvoir, etc.).
 
 > **Le temps est compté**
 >
-> Le blessé lance **1D4**, ce qui indique le nombre d'**heures** qu'il lui reste à vivre. Si le personnage est de nouveau blessé pendant cet état, il meurt.
+> Le blessé lance **1D4**, ce qui indique le nombre d'**heures** qu'il lui reste à vivre. Si le personnage subit de nouveau des dégâts pendant cet état, il meurt.
 
 ### États psychiques (par paliers)
 
-Un **test d'Esprit (ESP)** peut être demandé pour résister à un choc mental. Le malus s'applique à toutes les caractéristiques.
+Un **test d'Esprit (ESP)** peut être demandé pour résister à la peur, à un traumatisme ou à un choc mental. Le malus s'applique à toutes les caractéristiques.
+
+Ces états sont des **paliers évolutifs**, du plus léger au plus grave. Si votre personnage possède déjà un état psychique et qu'il en subit un nouveau, il passe au palier suivant. Par exemple, un personnage qui souffre d'angoisse (niveau 2) bascule dans l'effroi (niveau 3).
 
 | Niveau | État | Malus | Durée |
 | --- | --- | --- | --- |

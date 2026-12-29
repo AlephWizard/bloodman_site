@@ -2,14 +2,21 @@
 // Les chapitres des règles, rangés en quatre groupes.
 // Au survol, la ligne se remplit et l'icône du chapitre arrive en roulant comme un dé.
 import Icone from '../Icone.astro';
+import Illustration from '../Illustration.astro';
+import livret from '../../assets/images/table-des-matieres.webp';
 import textes from '../../textes/accueil.json';
 import chapitres from '../../data/chapitres.json';
 const t = textes.sommaire;
 ---
 <section class="section">
   <div class="contenu">
-    <h2>{t.titre}</h2>
-    <p class="intro">{t.texte}</p>
+    <div class="tete">
+      <div>
+        <h2>{t.titre}</h2>
+        <p class="intro">{t.texte}</p>
+      </div>
+      <Illustration src={livret} alt={t.image} largeurs={[600, 1000, 1500]} sizes="(max-width: 48rem) 90vw, 45vw" />
+    </div>
     <div class="groupes">
       {t.groupes.map((g) => (
         <div>
@@ -27,6 +34,9 @@ const t = textes.sommaire;
 <style>
   section { padding-block: clamp(7rem, 14vw, 13rem); }
   .intro { margin-top: 1rem; font-size: var(--taille-intro); }
+  .tete { display: grid; align-items: center; gap: 2rem clamp(3rem, 8vw, 8rem); }
+  .tete :global(img) { display: block; width: 100%; height: auto; }
+  @media (min-width: 48rem) { .tete { grid-template-columns: 1fr 1fr; } }
   .groupes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem clamp(3rem, 8vw, 8rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
   /* Deux groupes par ligne, pour laisser respirer la liste */
   @media (min-width: 48rem) { .groupes { grid-template-columns: 1fr 1fr; row-gap: 5rem; } }

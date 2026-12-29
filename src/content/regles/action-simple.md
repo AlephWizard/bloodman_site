@@ -1,8 +1,4 @@
-Une action simple, ou rapide, est un geste évident de la vie courante, comme se déplacer, manger, parler ou observer. Elle **réussit automatiquement**, sans lancer les dés.
-
-Pendant votre tour, annoncez ce que fait votre personnage et le MJ raconte la suite. Il n'est pas utile de faire un jet pour chaque geste. Pas besoin d'un diplôme de physique pour savoir qu'il ne faut pas mettre la main au feu.
-
-À l'inverse, une **action impossible** échoue automatiquement, comme voler sans ailes ou respirer sous l'eau sans équipement. Là non plus, on ne lance pas les dés.
+Une action simple, ou rapide, est un geste évident de la vie courante, comme se déplacer, manger, parler ou observer. Elle **réussit automatiquement**, sans lancer les dés. Pendant votre tour, annoncez ce que fait votre personnage et le MJ raconte la suite. Il n'est pas utile de faire un jet pour chaque geste. Pas besoin d'un diplôme de physique pour savoir qu'il ne faut pas mettre la main au feu. À l'inverse, une **action impossible** échoue automatiquement, comme voler sans ailes ou respirer sous l'eau sans équipement. Là non plus, on ne lance pas les dés.
 
 ### Exemples d'actions simples
 

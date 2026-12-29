@@ -2,11 +2,11 @@ Un jet est réussi si le résultat est **égal ou inférieur** à la valeur de l
 
 ### Quand lancer les dés ?
 
-**Action simple ou rapide** : réussite automatique.
+**Action simple ou rapide** : En temps normal, aucun lancer de dés ne vous sera demandé pour une action simple ou rapide. Cela reste cependant à la discrétion du maître du jeu.
 
-**Action impossible** : échec automatique.
+**Action impossible** : Inutile de lancer les dés lorsqu'une action est tout simplement irréalisable. Elle échoue automatiquement.
 
-**Action lente ou complexe, nécessitant de la réflexion** : jet de caractéristique requis.
+**Action lente ou complexe, nécessitant du temps ou de la réflexion** : Pour ce type d'action, un jet de caractéristique vous sera généralement demandé.
 
 ### Degré de difficulté de l'action (DD)
 

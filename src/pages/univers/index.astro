@@ -94,7 +94,9 @@ const donnees = {
   .texte { position: relative; z-index: 1; font-size: 1rem; line-height: 1.5; }
   .texte > :global(ul) { margin-top: 1rem; padding-left: 1.2rem; list-style: square; }
   .texte > :global(ul li::marker) { color: var(--couleur); }
-  .texte > :global(.bouton) { margin-top: 1.5rem; }
+  /* Le bouton prend la couleur de l'univers */
+  .texte > :global(.bouton) { --face: var(--couleur); --texte: var(--encre); margin-top: 1.5rem; }
+  .texte > :global(.bouton:hover) { --face: color-mix(in srgb, var(--couleur) 70%, white); }
   .texte > :global(p + p) { margin-top: 0.75rem; }
   .accroche { font: 700 1.25rem/1.35 var(--police-titre); }
 
@@ -105,8 +107,13 @@ const donnees = {
 
   /* Téléphone et tablette, des bandes empilées sur toute la largeur */
   @media (max-width: 59.99rem) {
-    header { padding: calc(var(--hauteur-menu) + 2rem) var(--marge-page) 2.5rem; }
-    header p { max-width: 36rem; }
+    /* L'appel aux éditeurs passe tout en bas, après les bandes */
+    .bandes { display: flex; flex-direction: column; }
+    header { display: contents; }
+    header > :is(h1, p) { padding-inline: var(--marge-page); }
+    h1 { padding-top: calc(var(--hauteur-menu) + 2rem); }
+    header > p { max-width: 42rem; margin-bottom: 2.5rem; }
+    #editeur { order: 1; margin: 2.5rem var(--marge-page); }
     summary { display: flex; align-items: flex-end; justify-content: space-between; min-height: 11rem; padding: 1.25rem var(--marge-page); }
     .texte { max-width: 44rem; padding: 0.25rem var(--marge-page) 2.5rem; }
     details { scroll-margin-top: -2rem; }
@@ -114,8 +121,10 @@ const donnees = {
 
   /* Ordinateur, des bandes de haut en bas */
   @media (min-width: 60rem) {
-    .bandes { display: flex; height: 100svh; min-height: 38rem; }
-    header { flex: 0 0 clamp(19rem, 27vw, 34rem); display: flex; flex-direction: column; padding: calc(var(--hauteur-menu) + clamp(1rem, 4vh, 3rem)) clamp(1.5rem, 2.5vw, 3rem) 2rem var(--marge-page); }
+    .bandes { display: flex; height: 100svh; min-height: 43rem; }
+    header { flex: 0 0 clamp(19rem, 27vw, 34rem); display: flex; flex-direction: column; padding: calc(var(--hauteur-menu) + clamp(1rem, 4vh, 3rem)) clamp(1.5rem, 2.5vw, 3rem) 2.75rem var(--marge-page); }
+    /* Poussé tout en bas de la colonne, à la hauteur des boutons « + » */
+    #editeur { margin-top: auto; }
     details { flex: 1 1 0; min-width: 0; scroll-margin-top: 10rem; transition: flex-grow 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
     details[open] { flex-grow: 4.5; }
     summary { position: absolute; inset: 0; }

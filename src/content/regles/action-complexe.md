@@ -1,8 +1,4 @@
-Une action complexe, ou lente, a une chance de réussir ou d'échouer, comme combattre, crocheter une serrure ou négocier. C'est là qu'interviennent les dés.
-
-Le MJ désigne la caractéristique qui correspond à l'action, puis vous lancez **1D100**. Si le résultat est égal ou inférieur à votre caractéristique, c'est réussi. Le MJ raconte ensuite les conséquences, bonnes ou mauvaises.
-
-C'est au MJ, et à lui seul, de décider si un jet est nécessaire. Les joueurs peuvent quand même lui faire des suggestions.
+Une action complexe, ou lente, a une chance de réussir ou d'échouer, comme combattre, crocheter une serrure ou négocier. C'est là qu'interviennent les dés. Le MJ désigne la caractéristique qui correspond à l'action, puis vous lancez **1D100**. Si le résultat est égal ou inférieur à votre caractéristique, c'est réussi. Le MJ raconte ensuite les conséquences, bonnes ou mauvaises. C'est au MJ, et à lui seul, de décider si un jet est nécessaire. Les joueurs peuvent quand même lui faire des suggestions.
 
 ### Exemples d'actions complexes
 

@@ -29,14 +29,14 @@ Site de Bloodman, un jeu de rôle au D100. Réponds en français, avec des expli
 
 - Donner un accès libre aux règles
 - Présenter les univers, avec un lien vers les livres vendus sur Amazon
-- Partager des actualités et renvoyer vers le Discord
+- Renvoyer vers le Discord. Pas de page d'actualités, l'auteur intègre les nouveautés directement dans les pages.
 
 ## Choix techniques
 
 - Astro, en site entièrement statique
 - CSS classique avec des variables, sans Tailwind
 - JavaScript au minimum, sans framework, avec des commentaires en français
-- Règles, univers et articles en fichiers Markdown
+- Règles et univers en fichiers Markdown
 - Liens Amazon, Discord et réseaux regroupés dans `src/data/liens.json`
 - Pas de WordPress, de base de données, de comptes ni de paiement
 - Entretien le plus simple possible
@@ -45,7 +45,7 @@ Site de Bloodman, un jeu de rôle au D100. Réponds en français, avec des expli
 
 - Accueil, avec le logo animé au centre, un court texte et deux boutons tout en bas de l'écran. Pas de présentation des univers sur cette page.
 - Règles, sur une seule longue page `/regles/` avec sommaire et recherche. Une section par fichier dans `src/content/regles/`, le menu mène à chaque section.
-- Fiche de personnage, à remplir dans le navigateur, à imprimer ou à télécharger en PDF
+- Fiche de personnage, à remplir dans le navigateur, avec trois boutons (enregistrer, ouvrir, fiche vierge à imprimer). Le PDF vierge est la vraie fiche de l'auteur, copie de `src/assets/visuels/Bloodman_fiche_personnage.pdf`. Ne le régénère pas depuis la page, et pas de bouton « Imprimer »
 - Univers, cinq bandes verticales sur toute la hauteur de l'écran, empilées sur téléphone. Un clic élargit la bande. Un fichier par livre dans `src/content/univers/`.
 - Table virtuelle, avec Foundry VTT et Let's Role
 - Mentions légales et page 404
@@ -75,9 +75,11 @@ Les textes des autres pages sont dans `src/textes/`. Après un changement dans `
 - Boutons partagés dans `src/styles/global.css` (classe `bouton`), coins arrondis et aplats, jamais d'effet 3D ni d'ombre, variantes `contour` et `discord`
 - Accueil, le défilement plonge dans la barre du D du logo jusqu'au blanc (`Arrivee.astro`), puis la section `Commencer.astro` coupe l'écran en deux
 - Le logo animé reste en noir et blanc, sans rebond ni couleur
-- Arthur est une silhouette articulée, ses poses et son film sont dans `src/outils/silhouette.js`. Ses mouvements sont volontairement exagérés, un peu cartoon
+- L'animation d'Arthur et du précipice a été retirée à la demande de l'auteur, après plusieurs versions refusées. L'exemple de jet garde le texte, le bouton et la grille de 100 cases. Ne redessine pas Arthur sans demande.
+- Ordre de l'accueil, voulu par l'auteur, soit Arrivee, Commencer, ExempleDeJet, SommaireDesRegles avec l'image de la table des matières, Communaute
+- Pas d'écran blanc vide après le zoom du logo, la section suivante apparaît dans le blanc de la lettre
 - La fiche s'enregistre et se rouvre dans un fichier `.json` chez le joueur, sans serveur
-- L'impression de la fiche reprend la mise en page de l'écran, en A4 paysage
+- Si le joueur imprime depuis son navigateur, la fiche reprend la mise en page de l'écran, en A4 paysage
 
 ## Écriture
 
@@ -90,6 +92,10 @@ Les textes des autres pages sont dans `src/textes/`. Après un changement dans `
 
 - Le site publie uniquement ce qui figure dans la version publique des règles (l'ancien Google Doc). Ses sections donnent le menu Règles, voir `src/data/chapitres.json`.
 - Le livret de base fait foi en cas de doute ou de contradiction, par exemple un personnage blessé a 1D4 heures à vivre. Il sert à vérifier, jamais à ajouter du contenu au site. Il ne doit pas entrer dans le dépôt.
+- Tir au corps à corps, décision de l'auteur, simple test de VIS sans opposition. La cible touchée peut tenter une esquive en action réflexe, sans y être obligée.
+- Le 29 décembre 2026, l'auteur a dicté une nouvelle version de plusieurs règles (vice, archétype, puissance, attaque surprise, états psychiques, se désengager en action automatique). Ces textes priment sur le livret, ne les remets pas comme avant.
+- Le chapitre course-poursuite et véhicules a été retiré du site à sa demande.
+- Exception voulue par l'auteur, le bonus d'archétype est annoncé sans pourcentage, car il varie selon l'univers. Le joueur note sa valeur sur la fiche.
 
 ## Droits
 

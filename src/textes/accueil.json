@@ -14,8 +14,8 @@
     ],
     "points": [
       {
-        "titre": "Un dé, une réponse",
-        "texte": "Ce système de jeu de rôle au D100 tient en une phrase. Lancez 1D100, et si le résultat est inférieur ou égal à votre caractéristique, c'est réussi."
+        "titre": "Deux dés, une réponse",
+        "texte": "Ce système de jeu de rôle au D100 tient en une phrase. Lancez un D100 (2D10), et si le résultat est inférieur ou égal à votre caractéristique, c'est réussi."
       },
       {
         "titre": "Un personnage à votre image",
@@ -60,7 +60,7 @@
     "issues": {
       "critique": {
         "titre": "Arthur a réussi, réussite critique !",
-        "texte": "Il franchit le gouffre et gagne une action bonus."
+        "texte": "Il franchit le gouffre et gagne un second tour de jeu."
       },
       "reussite": {
         "titre": "Arthur a réussi",
@@ -78,7 +78,8 @@
   },
   "sommaire": {
     "titre": "Tout le système, à portée de main",
-    "texte": "Les règles du jeu de rôle Bloodman en 18 chapitres, à lire gratuitement en ligne.",
+    "texte": "Les règles du jeu de rôle Bloodman en 17 chapitres, à lire gratuitement en ligne.",
+    "image": "La table des matières du livret de base de Bloodman, entre une illustration de démon et une page intérieure",
     "groupes": [
       {
         "id": "personnage",

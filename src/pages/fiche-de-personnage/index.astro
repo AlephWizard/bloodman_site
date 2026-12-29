@@ -17,9 +17,7 @@ import t from '../../textes/fiche.json';
         <button class="bouton" type="button" id="enregistrer">{t.enregistrer}</button>
         <button class="bouton contour" type="button" id="ouvrir">{t.ouvrir}</button>
         <input type="file" id="fichier" accept=".json,application/json" hidden />
-        <button class="bouton contour" type="button" id="imprimer">{t.imprimer}</button>
-        <a href="/bloodman-fiche-de-personnage.pdf" download>{t.telecharger}</a>
-        <button class="effacer" type="button" id="effacer">{t.effacer}</button>
+        <a class="bouton contour" href="/bloodman-fiche-de-personnage.pdf" download>{t.telecharger}</a>
         <p class="message" id="message" role="status"></p>
       </div>
     </header>
@@ -53,9 +51,12 @@ import t from '../../textes/fiche.json';
             </li>
           ))}
         </ul>
-        <label class="choix">Bonus d'archétype (+5 %)
-          <select name="bonus"><option value="">Aucun</option>{caracs.map((c) => <option value={c.code}>{c.nom}</option>)}</select>
-        </label>
+        <div class="choix">
+          <label>Bonus d'archétype
+            <select name="bonus"><option value="">Aucun</option>{caracs.map((c) => <option value={c.code}>{c.nom}</option>)}</select>
+          </label>
+          <label>Valeur (%) <input type="number" min="0" name="bonus-valeur" /></label>
+        </div>
         <p class="ecran avis" id="avis" aria-live="polite"></p>
       </fieldset>
 
@@ -81,6 +82,7 @@ import t from '../../textes/fiche.json';
 
       <label class="notes">Notes <textarea name="notes"></textarea></label>
     </form>
+    <button class="effacer ecran" type="button" id="effacer">{t.effacer}</button>
   </div>
 </Base>
 
@@ -97,13 +99,15 @@ import t from '../../textes/fiche.json';
     document.querySelector('#jauge').value = total;
     document.querySelector('.compteur').classList.toggle('depasse', reste < 0);
 
+    // La valeur du bonus change selon l'univers, le joueur la note lui-même
     const bonus = fiche.elements.bonus.value;
-    fiche.querySelectorAll('.bonus').forEach((b) => { b.textContent = b.dataset.code === bonus ? '+5 %' : ''; });
+    const points = Number(fiche.elements['bonus-valeur'].value);
+    fiche.querySelectorAll('.bonus').forEach((b) => { b.textContent = points && b.dataset.code === bonus ? `+${points} %` : ''; });
 
     // Vie max = Physique ÷ 5, Puissance max = Esprit ÷ 5, arrondis, bonus d'archétype compris
     const maximum = (code) => {
       const valeur = Number(fiche.elements[code].value);
-      return valeur ? Math.round((valeur + (bonus === code ? 5 : 0)) / 5) : '';
+      return valeur ? Math.round((valeur + (bonus === code ? points : 0)) / 5) : '';
     };
     fiche.elements['pv-max'].value = maximum('PHY');
     fiche.elements['pp-max'].value = maximum('ESP');
@@ -175,7 +179,6 @@ import t from '../../textes/fiche.json';
 
   fiche.addEventListener('input', () => { calculer(); memoriser(); message(''); });
   fiche.addEventListener('submit', (e) => e.preventDefault());
-  document.querySelector('#imprimer').addEventListener('click', () => print());
   // Le PDF prend le nom du personnage
   const titrePage = document.title;
   addEventListener('beforeprint', () => { document.title = ['Bloodman', fiche.elements.nom.value.trim()].filter(Boolean).join(' - '); });
@@ -192,16 +195,16 @@ import t from '../../textes/fiche.json';
 </script>
 
 <style>
-  /* La fiche occupe toute la largeur de l'écran */
-  .page { padding: calc(var(--hauteur-menu) + 2rem) clamp(1.25rem, 2.5vw, 3rem) var(--espace-section); }
-  :global(body:has(#fiche) .entete) { padding-inline: clamp(1.25rem, 2.5vw, 3rem); }
+  /* La fiche occupe la largeur de l'écran, avec les mêmes marges que les autres pages */
+  .page { padding: calc(var(--hauteur-menu) + 2rem) var(--marge-page) var(--espace-section); }
   header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 3rem; margin-bottom: 1.75rem; }
   h1 { font-size: var(--taille-titre-2); }
   header p { max-width: 40rem; margin-top: 0.5rem; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; }
 
-  .actions > a, .effacer { padding: 0.6rem 0.4rem; border: 0; background: none; color: inherit; font: 500 1rem/1.3 var(--police-titre); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
-  .effacer { color: var(--rouge); }
+  .effacer { padding: 0.6rem 0.4rem; border: 0; background: none; color: inherit; font: 500 1rem/1.3 var(--police-titre); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+  /* Loin des autres boutons, sous la fiche, pour éviter les clics par erreur */
+  .effacer { display: block; margin: 2rem 0 0 auto; color: var(--rouge); }
   .message { flex-basis: 100%; min-height: 1.5em; margin: 0; }
 
   form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
@@ -236,6 +239,7 @@ import t from '../../textes/fiche.json';
   .caracs li label { grid-area: 1 / 2; }
   .caracs li .bonus { grid-area: 1 / 3; }
   .caracs li .xp { grid-area: 1 / 4; }
+  .choix { display: grid; grid-template-columns: 1fr 7rem; gap: 1rem; }
   .xp { display: flex; align-items: center; gap: 0.3rem; font-size: 0.875rem; }
   .xp input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--encre); }
   small { margin-left: 0.2rem; color: var(--gris-texte); font-weight: 500; }
@@ -245,6 +249,13 @@ import t from '../../textes/fiche.json';
   .ligne { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 1rem; }
   .noir { background: var(--encre); color: var(--blanc); text-align: center; padding-top: 0.35rem; }
   .noir textarea { min-height: 13rem; border-color: var(--encre); }
+
+  /* Téléphone, des boutons bien rangés et les deux jauges côte à côte */
+  @media screen and (max-width: 47.99rem) {
+    .actions { display: grid; gap: 0.75rem; width: 100%; }
+    .jauges { justify-content: space-between; gap: 1rem 0.5rem; }
+    .jauges input:not([type='checkbox']) { width: 2.75rem; }
+  }
 
   /* Tablette, deux colonnes */
   @media (min-width: 48rem) {
@@ -281,7 +292,7 @@ import t from '../../textes/fiche.json';
     @page { size: A4 landscape; margin: 8mm; }
     :global(html) { font-size: 9.5px; }
     :global(.entete), :global(body > footer), :global(.lien-evitement), .ecran, .choix { display: none !important; }
-    .page { padding: 0; }
+    .page { padding: 0 0.5mm; }
     form { grid-template-rows: auto auto 1fr auto; gap: 3mm 5mm; min-height: 192mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     .titre-fiche { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; font: 500 1.7rem var(--police-titre); }
     .titre-fiche :global(svg) { width: 48mm; height: auto; }

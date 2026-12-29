@@ -4,7 +4,7 @@ Lorsqu'un affrontement direct oppose deux personnages, chacun lance **1D100** av
 
 ### Jet en coopération
 
-Un joueur peut aider un autre dans une action. Le MJ accorde alors un bonus (généralement **+10 % par aide**) avant le lancer de dés, qui est ensuite résolu normalement.
+Un joueur peut aider un autre dans une action. Le MJ peut alors accorder un bonus, généralement de **+10 % par aide**, avant le lancer de dés, qui est ensuite résolu normalement.
 
 ### Jet de chance
 

@@ -52,7 +52,7 @@ const { reglesUnifiees: systeme, premiersPas: pas } = textes;
   a.rangee:focus-visible { outline-offset: -6px; }
 
   @media (min-width: 60rem) {
-    section { grid-template: auto repeat(3, auto) / 1fr 1fr; }
+    section { grid-template: auto repeat(3, 1fr) / 1fr 1fr; }
     .cote { --droite: clamp(2.5rem, 4vw, 5rem); --gauche: max(var(--marge-page), (100vw - var(--largeur-contenu)) / 2); grid-row: 1 / 5; display: grid; grid-template-rows: subgrid; }
     .pas { --gauche: clamp(2.5rem, 4vw, 5rem); --droite: max(var(--marge-page), (100vw - var(--largeur-contenu)) / 2); }
     ul, ol { grid-row: 2 / 5; display: grid; grid-template-rows: subgrid; }

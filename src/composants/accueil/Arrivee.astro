@@ -96,6 +96,7 @@ const groupes = [lettres.slice(0, 5), lettres.slice(5)]; // BLOOD puis MAN, sur 
     logo.style.transformOrigin = `${point.x - cadre.left}px ${point.y - cadre.top}px`;
   };
 
+  const suite = document.querySelector('#suite');
   const borner = (n) => Math.min(1, Math.max(0, n));
   const defiler = () => {
     const p = borner(scrollY / (section.offsetHeight - innerHeight)); // 0 en haut, 1 à la fin de la scène
@@ -108,6 +109,9 @@ const groupes = [lettres.slice(0, 5), lettres.slice(5)]; // BLOOD puis MAN, sur 
     texte.style.visibility = bouton.style.visibility = p > 0.15 ? 'hidden' : '';
     logo.style.transform = zoom ? `translate(${cible.dx * zoom}px, ${cible.dy * zoom}px) scale(${cible.taille ** (zoom * zoom)})` : '';
     scene.classList.toggle('blanche', zoom === 1);
+    // La section suivante apparaît dans le blanc de la lettre, sans écran vide entre les deux
+    suite.style.opacity = borner((p - 0.78) / 0.14);
+    suite.style.pointerEvents = p < 0.85 ? 'none' : '';
   };
 
   // Rien ne bouge pour les visiteurs qui ont réduit les mouvements
@@ -149,11 +153,11 @@ const groupes = [lettres.slice(0, 5), lettres.slice(5)]; // BLOOD puis MAN, sur 
   .defiler { display: grid; place-items: center; width: 3rem; height: 3rem; margin-top: 0.75rem; font-size: 1.25rem; animation-name: descendre; animation-duration: 1.8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
   @keyframes descendre { 0%, 100% { translate: 0 -0.25rem; opacity: 0.6; } 50% { translate: 0 0.35rem; opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .defiler { animation-name: none; } }
-  /* La scène reste à l'écran pendant que l'on défile, puis la section blanche monte par-dessus */
+  /* La scène reste à l'écran pendant que l'on défile, puis la section suivante apparaît par-dessus */
   @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
     .arrivee { height: 200svh; }
     .scene { position: sticky; top: 0; height: 100svh; overflow: clip; }
-    :global(#suite) { position: relative; z-index: 1; margin-top: -22svh; }
+    :global(#suite) { position: relative; z-index: 1; min-height: 100svh; margin-top: -100svh; }
   }
   .pause { position: absolute; right: calc(var(--marge-page) - 0.9rem); bottom: 1rem; padding: 0.9rem; background: none; border: 0; color: var(--gris-clair); cursor: pointer; }
   .pause:hover { color: var(--blanc); }

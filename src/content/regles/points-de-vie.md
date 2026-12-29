@@ -1,4 +1,4 @@
-Si votre personnage atteint **0 point de vie**, il entre dans l'état **blessé** (voir [Les états](#etats)). S'il est touché une seconde fois en étant blessé, il meurt dans d'atroces souffrances… Hahaha…
+Si votre personnage atteint **0 point de vie**, il entre dans l'état **blessé** (voir [Les états](#etats)). S'il subit de nouveau des dégâts dans cet état (blessé), il meurt à ce moment.
 
 ### Comment se soigner ?
 
@@ -12,18 +12,28 @@ Un repos long dure **au moins 8 heures**, dont 6 de sommeil, avec des activités
 
 #### Méthode 3, les objets de soin
 
-Un objet de soin, de guérison ou autre soigne généralement **1D4 points de vie**, offrant ainsi une solution rapide aux blessures légères ou modérées.
+Un objet de soin, de guérison ou autre soigne généralement **1D4 points de vie**. C'est la meilleure solution pour se soigner rapidement.
 
 #### Méthode 4, les premiers soins
 
-Les premiers soins font regagner des points de vie immédiatement, avec un **test de SAV**. Le niveau de difficulté dépend du matériel disponible et des conditions de l'endroit où les soins sont réalisés. Dans tous les cas, un personnage ne peut bénéficier de premiers soins qu'**une seule fois par heure**.
+Les premiers soins font regagner des points de vie immédiatement, avec un **test de SAV**. Le niveau de difficulté dépend du joueur, du matériel disponible et des conditions de l'endroit où les soins sont effectués. Le MJ peut vous attribuer un malus en fonction de la situation. Dans tous les cas, un personnage ne peut bénéficier de premiers soins qu'**une seule fois par heure**.
 
-### Les conditions de soins
+##### Les conditions de soins
 
-**Conditions confortables (+10 %)** : Les soins sont prodigués avec tout le matériel nécessaire dans un endroit propre. En cas de réussite critique, le personnage regagne tous ses points de vie.
+**Conditions confortables (+10 %)** : Les soins sont prodigués avec tout le matériel nécessaire dans un endroit propre.
 
-**Conditions idéales (+5 %)** : Les soins sont réalisés avec des moyens limités, mais dans un environnement acceptable. En cas de réussite, le personnage regagne 1D4 PV.
+**Conditions idéales (+5 %)** : Les soins sont réalisés avec des moyens limités, mais dans un environnement acceptable.
 
-**Conditions difficiles (-5 %)** : Le matériel est rudimentaire ou l'environnement est inadapté (forêt, rue sale, montagne). En cas d'échec, la plaie risque de s'infecter. Un test de chance est nécessaire pour déterminer l'évolution de l'état de santé.
+**Conditions difficiles (-5 %)** : Le matériel est rudimentaire ou l'environnement est inadapté (forêt, rue sale, montagne).
 
-**Conditions extrêmes (-10 %)** : Les soins sont prodigués dans des lieux insalubres tels que des marais ou des égouts. En cas d'échec critique, la plaie s'infecte automatiquement et le personnage tombe malade.
+**Conditions extrêmes (-10 %)** : Les soins sont prodigués dans des lieux insalubres tels que des marais ou des égouts.
+
+##### Le résultat des soins
+
+**Réussite critique** : Le personnage regagne tous ses points de vie.
+
+**Réussite** : Le personnage regagne 1D4 PV.
+
+**Échec** : La plaie risque de s'infecter. Un test de chance est nécessaire pour déterminer l'évolution de l'état de santé.
+
+**Échec critique** : La plaie s'infecte automatiquement et le personnage tombe malade.
