@@ -1,0 +1,32 @@
+{
+  "titreGoogle": "Bloodman roleplaying game rules, a free D100 system",
+  "description": "Read the rules of Bloodman for free, a generic D100 roleplaying game. Character creation, dice rolls, combat, conditions, experience and talents.",
+  "titre": "The Bloodman rules",
+  "texte": "Here are the core rules of the Bloodman roleplaying game, free for everyone. Create your character, roll your dice and play your first stories with a single D100 system.",
+  "traduction": {
+    "titre": "About this translation",
+    "texte": "These rules were translated from French by AI. The books are currently available in French only. If enough people ask for it, there could be an English version."
+  },
+  "licence": {
+    "titre": "Copy, adapt or share these rules",
+    "nom": "Creative Commons BY-NC 4.0",
+    "adresse": "https://creativecommons.org/licenses/by-nc/4.0/deed.en",
+    "avant": "You may copy, adapt and distribute this text under the terms of the license",
+    "apres": "Credit Bloodman and its author, indicate your changes and do not use it commercially. If you publish something, let the author know, they will be delighted.",
+    "demande": "For any other use, ask the author for permission",
+    "limite": "The illustrations, settings and books are not covered.",
+    "contact": "at"
+  },
+  "manuel": "Want to go further? The Bloodman book is waiting for you (in French).",
+  "boutonManuel": "Learn more",
+  "introduction": "Introduction",
+  "neufCaracteristiques": "The nine characteristics",
+  "sommaire": "Contents",
+  "sommaireComplet": "Rules contents",
+  "recherche": "Search the rules",
+  "aucunResultat": "No results",
+  "filtre": "Show only upgradable talents",
+  "ameliorable": "Upgradable",
+  "haut": "Back to top",
+  "lienVers": "Link to"
+}

@@ -1,5 +1,7 @@
-// Liste des pages pour Google. Ajoute ici l'adresse d'une nouvelle page.
-const pages = ['/', '/regles/', '/fiche-de-personnage/', '/univers/', '/table-virtuelle/', '/mentions-legales/'];
+// Liste des pages pour Google, en français puis en anglais.
+// Une nouvelle page s'ajoute dans PAGES, dans src/outils/langue.js.
+import { PAGES } from '../outils/langue.js';
+const pages = [...Object.values(PAGES).map((p) => p.fr), ...Object.values(PAGES).map((p) => p.en)];
 
 export const GET = ({ site }) =>
   new Response(

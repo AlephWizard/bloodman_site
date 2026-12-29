@@ -55,10 +55,20 @@ Univers au lancement, soit le manuel de base, Ghostline (cyberpunk), Ragnarök (
 
 Les textes des autres pages sont dans `src/textes/`. Après un changement dans `src/content.config.ts`, relance `npm run dev`.
 
+## Version anglaise
+
+- Le français est à la racine, l'anglais sous `/en/`, avec un bouton EN ou FR à droite du menu. Pas de redirection automatique.
+- Les pages de `src/pages/en/` reprennent les pages françaises. Seuls les textes changent, il n'y a donc qu'une mise en page à modifier.
+- Textes anglais dans `src/textes/en/` et `src/content/en/`, avec les mêmes noms de fichiers. Dans `src/data/`, la traduction est dans le bloc `en` de chaque ligne.
+- Quand un texte ou une règle change en français, mets à jour l'anglais dans la même modification. Un nouveau titre de règle s'ajoute dans les deux langues dans `src/data/icones-titres.json`.
+- Codes anglais des caractéristiques, soit MEL, RNG pour Ranged (VIS), MND (ESP), PHY, MOV (MOU), DEX (ADR), PER, SOC, KNO (SAV). Les fiches enregistrées gardent les codes français, pour s'ouvrir dans les deux langues.
+- Vocabulaire, soit aptitude = talent, améliorable = upgradable, état = condition, univers = setting, MJ = GM, PNJ = NPC, PV = HP. Orthographe américaine.
+- Les livres et le PDF de la fiche sont en français, la version anglaise le signale. Une note en haut des règles anglaises annonce la traduction par IA et une version anglaise des livres possible si la demande est là.
+
 ## Référencement et typographie
 
 - Chaque page a un titre et une description pour Google, dans `titreGoogle` et `description` des fichiers de `src/textes/`
-- Une nouvelle page s'ajoute aussi dans `src/pages/sitemap.xml.js`
+- Une nouvelle page s'ajoute aussi dans `PAGES`, dans `src/outils/langue.js`, qui remplit le plan du site et le bouton de langue
 - `src/middleware.js` pose les espaces insécables et évite les mots seuls en fin de paragraphe, sur tout le site
 - Les icônes sont des fichiers Font Awesome Free dans `src/icones/`, sans dépendance. Leur licence est citée dans les mentions légales.
 
@@ -94,6 +104,7 @@ Les textes des autres pages sont dans `src/textes/`. Après un changement dans `
 
 - Le site publie uniquement ce qui figure dans la version publique des règles (l'ancien Google Doc). Ses sections donnent le menu Règles, voir `src/data/chapitres.json`.
 - Le livret de base fait foi en cas de doute ou de contradiction, par exemple un personnage blessé a 1D4 heures à vivre. Il sert à vérifier, jamais à ajouter du contenu au site. Il ne doit pas entrer dans le dépôt.
+- Conditions de soins, décision de l'auteur, la meilleure situation donne le plus gros bonus, soit idéales +10 % et confortables +5 %. Les deux noms étaient inversés dans l'ancien texte public, ne les remets pas comme avant.
 - Tir au corps à corps, décision de l'auteur, simple test de VIS sans opposition. La cible touchée peut tenter une esquive en action réflexe, sans y être obligée.
 - Le 29 décembre 2026, l'auteur a dicté une nouvelle version de plusieurs règles (vice, archétype, puissance, attaque surprise, états psychiques, se désengager en action automatique). Ces textes priment sur le livret, ne les remets pas comme avant.
 - Le chapitre course-poursuite et véhicules a été retiré du site à sa demande.

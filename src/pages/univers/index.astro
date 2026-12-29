@@ -7,10 +7,13 @@ import Icone from '../../composants/Icone.astro';
 import Bouton from '../../composants/Bouton.astro';
 import Illustration from '../../composants/Illustration.astro';
 import liens from '../../data/liens.json';
-import textes from '../../textes/univers.json';
+import { collectionDe, langueDe, PAGES, textesDe } from '../../outils/langue.js';
+
+const langue = langueDe(Astro.url);
+const textes = textesDe('univers', langue);
 
 const livres = await Promise.all(
-  (await getCollection('univers'))
+  (await getCollection(collectionDe('univers', langue)))
     .sort((a, b) => a.data.ordre - b.data.ordre)
     .map(async (livre) => ({ id: livre.id, ...livre.data, Content: (await render(livre)).Content })),
 );
@@ -22,7 +25,7 @@ const donnees = {
   itemListElement: livres.map((l, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    item: { '@type': 'Book', name: l.id === 'bloodman' ? l.nom : `Bloodman ${l.nom}`, description: l.accroche, inLanguage: 'fr', genre: 'Jeu de rôle', url: new URL(`/univers/#${l.id}`, Astro.site), sameAs: liens.amazon[l.id] },
+    item: { '@type': 'Book', name: l.id === 'bloodman' ? l.nom : `Bloodman ${l.nom}`, description: l.accroche, inLanguage: 'fr', genre: langue === 'en' ? 'Roleplaying game' : 'Jeu de rôle', url: new URL(`${PAGES.univers[langue]}#${l.id}`, Astro.site), sameAs: liens.amazon[l.id] },
   })),
 };
 ---

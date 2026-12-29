@@ -1,32 +1,38 @@
 ---
 import { getCollection } from 'astro:content';
-import chapitres from '../data/chapitres.json';
+import { chapitresDe, collectionDe, langueDe, PAGES, textesDe, versionsDe } from '../outils/langue.js';
 import Logo from '../assets/bloodman.svg';
 
 const { surFondSombre = false } = Astro.props;
-const livres = (await getCollection('univers')).sort((a, b) => a.data.ordre - b.data.ordre);
+const langue = langueDe(Astro.url);
+const t = textesDe('commun', langue).menu;
+const adresse = (nom) => PAGES[nom][langue];
+// La même page dans l'autre langue, ou son accueil si elle n'existe pas
+const autre = langue === 'fr' ? 'en' : 'fr';
+const autreVersion = (versionsDe(Astro.url) ?? PAGES.accueil)[autre];
+const livres = (await getCollection(collectionDe('univers', langue))).sort((a, b) => a.data.ordre - b.data.ordre);
 const page = Astro.url.pathname;
 
 const entrees = [
-  { nom: 'Accueil', lien: '/' },
-  { nom: 'Règles', lien: '/regles/', sousMenu: chapitres.map((c) => ({ nom: c.court ?? c.titre, lien: `/regles/#${c.adresse}` })) },
-  { nom: 'Table virtuelle', lien: '/table-virtuelle/' },
-  { nom: 'Univers', lien: '/univers/', sousMenu: livres.map((l) => ({ nom: l.data.nom, lien: `/univers/#${l.id}` })) },
-  { nom: 'Fiche de personnage', lien: '/fiche-de-personnage/' },
+  { nom: t.accueil, lien: adresse('accueil') },
+  { nom: t.regles, lien: adresse('regles'), sousMenu: chapitresDe(langue).map((c) => ({ nom: c.court ?? c.titre, lien: `${adresse('regles')}#${c.adresse}` })) },
+  { nom: t.tableVirtuelle, lien: adresse('tableVirtuelle') },
+  { nom: t.univers, lien: adresse('univers'), sousMenu: livres.map((l) => ({ nom: l.data.nom, lien: `${adresse('univers')}#${l.id}` })) },
+  { nom: t.fiche, lien: adresse('fiche') },
 ];
-const actif = (lien) => (lien === '/' ? page === '/' : page.startsWith(lien));
+const actif = (lien) => (lien === adresse('accueil') ? page === lien : page.startsWith(lien));
 ---
 <header class:list={['entete', { transparent: surFondSombre }]}>
-  <a class="marque" href="/" aria-label="Bloodman, accueil"><Logo aria-hidden="true" /></a>
-  <button class="ouvrir" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav id="menu" aria-label="Menu principal">
+  <a class="marque" href={adresse('accueil')} aria-label={t.logo}><Logo aria-hidden="true" /></a>
+  <button class="ouvrir" type="button" aria-expanded="false" aria-controls="menu" data-ouvrir={t.ouvrir} data-fermer={t.fermer}>{t.ouvrir}</button>
+  <nav id="menu" aria-label={t.titre}>
     <ul>
       {entrees.map((e, i) => (
         <li class:list={{ parent: e.sousMenu }}>
           <a href={e.lien} aria-current={actif(e.lien) ? 'page' : undefined}>{e.nom}</a>
           {e.sousMenu && (
             <>
-              <button class="deplier" type="button" aria-expanded="false" aria-controls={`sous-menu-${i}`} aria-label={`Sous-menu ${e.nom}`}>
+              <button class="deplier" type="button" aria-expanded="false" aria-controls={`sous-menu-${i}`} aria-label={`${t.sousMenu} ${e.nom}`}>
                 <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
               </button>
               <ul class:list={['sous-menu', { long: e.sousMenu.length > 8 }]} id={`sous-menu-${i}`}>
@@ -38,6 +44,8 @@ const actif = (lien) => (lien === '/' ? page === '/' : page.startsWith(lien));
       ))}
     </ul>
   </nav>
+  {/* Écrit dans la langue de destination, pour les visiteurs qui ne lisent pas la page affichée */}
+  <a class="langue" href={autreVersion} hreflang={autre} lang={autre} title={autre === 'en' ? 'English version' : 'Version française'}>{autre.toUpperCase()}</a>
 </header>
 
 <script>
@@ -55,7 +63,7 @@ const actif = (lien) => (lien === '/' ? page === '/' : page.startsWith(lien));
     entete.classList.toggle('ouvert', ouvert);
     document.documentElement.style.overflow = ouvert ? 'hidden' : '';
     ouvrir.setAttribute('aria-expanded', ouvert);
-    ouvrir.textContent = ouvert ? 'Fermer' : 'Menu';
+    ouvrir.textContent = ouvert ? ouvrir.dataset.fermer : ouvrir.dataset.ouvrir;
   };
   ouvrir.addEventListener('click', () => basculerMenu(!entete.classList.contains('ouvert')));
 
@@ -64,6 +72,14 @@ const actif = (lien) => (lien === '/' ? page === '/' : page.startsWith(lien));
     b.setAttribute('aria-expanded', b === choisi && b.getAttribute('aria-expanded') === 'false');
   });
   depliers.forEach((b) => b.addEventListener('click', () => deplier(b)));
+
+  // Le changement de langue garde la section des règles ou l'univers en cours de lecture
+  const langue = entete.querySelector('.langue');
+  langue.addEventListener('click', () => {
+    const section = document.querySelector('.sommaire .actif > a');
+    const univers = document.querySelector('details[name="univers"][open]');
+    langue.hash = scrollY < 200 && section ? '' : section?.hash ?? univers?.id ?? '';
+  });
 
   // Échap, clic à côté ou clic sur un lien referment tout
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { deplier(null); basculerMenu(false); } });
@@ -91,9 +107,15 @@ const actif = (lien) => (lien === '/' ? page === '/' : page.startsWith(lien));
   .deplier svg { transition: rotate var(--rapide); }
   .deplier[aria-expanded='true'] svg { rotate: 180deg; }
 
+  /* Bouton de langue */
+  .langue { position: relative; z-index: 2; display: grid; place-items: center; min-width: 2.75rem; height: 2.25rem; border: 1px solid currentColor; border-radius: 0.65rem; font: 700 1rem/1 var(--police-titre); text-decoration: none; transition: background var(--rapide), color var(--rapide); }
+  .langue::before { content: ''; position: absolute; inset: -0.3rem 0; } /* zone de clic plus haute que le dessin */
+  .langue:hover { background: var(--trait); color: var(--fond); }
+
   /* Téléphone et tablette */
   @media (max-width: 59.99rem) {
-    .ouvrir { position: relative; z-index: 2; min-height: 2.75rem; margin-right: -0.75rem; padding-inline: 0.75rem; }
+    .langue { margin-left: auto; margin-right: 0.75rem; }
+    .ouvrir { order: 1; position: relative; z-index: 2; min-height: 2.75rem; margin-right: -0.75rem; padding-inline: 0.75rem; }
     nav { position: fixed; inset: 0; z-index: 1; padding: calc(var(--hauteur-menu) + 1.5rem) var(--marge-page) 3rem; background: var(--fond); overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity var(--rapide), visibility var(--rapide); }
     .ouvert nav { visibility: visible; opacity: 1; }
     nav > ul > li { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
@@ -109,7 +131,8 @@ const actif = (lien) => (lien === '/' ? page === '/' : page.startsWith(lien));
   @media (min-width: 60rem) {
     .ouvrir { display: none; }
     nav { margin-left: auto; }
-    nav > ul { display: flex; gap: 2.25rem; }
+    .langue { margin-left: clamp(1.25rem, 5.5vw - 2.1rem, 2.25rem); }
+    nav > ul { display: flex; gap: clamp(1.25rem, 5.5vw - 2.1rem, 2.25rem); }
     nav > ul > li { position: relative; display: flex; align-items: center; height: var(--hauteur-menu); }
     nav > ul > li > a { padding-block: 0.5rem; border-bottom: 2px solid transparent; transition: border-color var(--rapide); }
     nav > ul > li > a:hover, nav > ul > li > a[aria-current] { border-color: currentColor; }

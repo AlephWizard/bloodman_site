@@ -1,0 +1,116 @@
+{
+  "titreGoogle": "Bloodman, a generic D100 roleplaying game | Free rules",
+  "description": "Discover Bloodman, a simple and flexible French D100 roleplaying game. Free rules, a character sheet and cyberpunk, Viking or post-apocalyptic settings.",
+  "arrivee": {
+    "sousTitreGoogle": "a generic D100 roleplaying game",
+    "texte": "Bloodman is a simple and flexible D100 roleplaying game. Learn the rules once, then play in any world you like.",
+    "boutonRegles": "Read the rules",
+    "boutonUnivers": "Explore the settings",
+    "suite": "See more",
+    "pause": "Pause the animation",
+    "relance": "Restart the animation"
+  },
+  "reglesUnifiees": {
+    "titre": [
+      "Unified rules",
+      "for unlimited stories"
+    ],
+    "points": [
+      {
+        "titre": "Two dice, one answer",
+        "texte": "This D100 roleplaying system fits in one sentence. Roll a D100 (2D10), and if the result is equal to or lower than your characteristic, you succeed."
+      },
+      {
+        "titre": "A character of your own",
+        "texte": "Create your character with nine characteristics, an archetype, a vice and 56 talents. Everyone can try a bit of everything."
+      },
+      {
+        "titre": "A system that adapts",
+        "texte": "Fantasy, horror, science fiction or cyberpunk, this generic roleplaying game keeps the same core rules. The game master adjusts it to their setting."
+      }
+    ]
+  },
+  "premiersPas": {
+    "titre": [
+      "Take your",
+      "first steps"
+    ],
+    "etapes": [
+      {
+        "titre": "Discover the system",
+        "texte": "The rules of the game are free and easy to read on your phone too.",
+        "lien": "/en/rules/"
+      },
+      {
+        "titre": "Imagine your character",
+        "texte": "Assign 410 points, choose an archetype, then give your character a vice.",
+        "lien": "/en/character-sheet/"
+      },
+      {
+        "titre": "Set out on an adventure",
+        "texte": "Choose the book for your setting and gather your table.",
+        "lien": "/en/settings/"
+      }
+    ]
+  },
+  "exemple": {
+    "titre": "An example of a D100 roll",
+    "texte": "Arthur wants to jump over the chasm. He has 55 in Movement (MOV), so he needs to roll 55 or less.",
+    "question": "Will Arthur make it?",
+    "bouton": "Roll the dice",
+    "boutonRelance": "Roll again",
+    "valeur": 55,
+    "issues": {
+      "critique": {
+        "titre": "Arthur made it, critical success!",
+        "texte": "He clears the chasm and gains a second turn."
+      },
+      "reussite": {
+        "titre": "Arthur made it",
+        "texte": "He clears the chasm."
+      },
+      "echec": {
+        "titre": "Arthur didn't make it",
+        "texte": "He falls into the chasm."
+      },
+      "echecCritique": {
+        "titre": "Arthur didn't make it, critical failure!",
+        "texte": "He falls into the chasm and his vice takes over."
+      }
+    },
+    "legende": {
+      "reussite": "Success, 1 to",
+      "echec": "Failure,",
+      "a": "to"
+    }
+  },
+  "sommaire": {
+    "titre": "The whole system at your fingertips",
+    "texte": "The rules of the Bloodman roleplaying game in 17 chapters, free to read online.",
+    "image": "The table of contents of the Bloodman core booklet, between an illustration of a demon and an inside page",
+    "groupes": [
+      {
+        "id": "personnage",
+        "titre": "Create your character"
+      },
+      {
+        "id": "des",
+        "titre": "Roll the dice"
+      },
+      {
+        "id": "action",
+        "titre": "Fight and explore"
+      },
+      {
+        "id": "progression",
+        "titre": "Progress"
+      }
+    ]
+  },
+  "communaute": {
+    "titre": "Join our gaming table on Discord",
+    "texte": "Do you have a question about the rules, a game to tell us about or an idea for a setting? Come and talk about it on our Discord, Le cercle des rôlistes disparus.",
+    "bouton": "Join Discord",
+    "age": "18+"
+  }
+}

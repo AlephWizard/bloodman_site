@@ -6,5 +6,24 @@
     "titre": "Échec critique",
     "texte": "Cette page n'existe pas, ou alors elle a succombé à son vice.",
     "bouton": "Relancer depuis l'accueil"
+  },
+  "evitement": "Aller au contenu",
+  "menu": {
+    "titre": "Menu principal",
+    "ouvrir": "Menu",
+    "fermer": "Fermer",
+    "sousMenu": "Sous-menu",
+    "logo": "Bloodman, accueil",
+    "accueil": "Accueil",
+    "regles": "Règles",
+    "tableVirtuelle": "Table virtuelle",
+    "univers": "Univers",
+    "fiche": "Fiche de personnage"
+  },
+  "pied": {
+    "tipeee": "Soutenir sur Tipeee",
+    "contact": "Contact",
+    "editeur": "Vous êtes éditeur ?",
+    "mentions": "Mentions légales"
   }
 }

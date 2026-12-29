@@ -4,7 +4,8 @@ import Base from '../../mises-en-page/Base.astro';
 import Bouton from '../../composants/Bouton.astro';
 import Icone from '../../composants/Icone.astro';
 import liens from '../../data/liens.json';
-import t from '../../textes/table-virtuelle.json';
+import { langueDe, textesDe } from '../../outils/langue.js';
+const t = textesDe('table-virtuelle', langueDe(Astro.url));
 ---
 <Base titre={t.titreGoogle} description={t.description}>
   <div class="contenu page">

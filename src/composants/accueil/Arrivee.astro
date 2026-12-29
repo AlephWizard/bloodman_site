@@ -4,8 +4,9 @@
 import Icone from '../Icone.astro';
 import Bouton from '../Bouton.astro';
 import lettres from '../../data/lettres-logo.json';
-import textes from '../../textes/accueil.json';
-const t = textes.arrivee;
+import { langueDe, PAGES, textesDe } from '../../outils/langue.js';
+const langue = langueDe(Astro.url);
+const t = textesDe('accueil', langue).arrivee;
 const groupes = [lettres.slice(0, 5), lettres.slice(5)]; // BLOOD puis MAN, sur deux lignes au téléphone
 ---
 <section class="arrivee sombre">
@@ -25,12 +26,12 @@ const groupes = [lettres.slice(0, 5), lettres.slice(5)]; // BLOOD puis MAN, sur 
   <div class="texte">
     <p>{t.texte}</p>
     <div class="boutons">
-      <Bouton href="/regles/">{t.boutonRegles}</Bouton>
-      <Bouton href="/univers/" variante="contour">{t.boutonUnivers}</Bouton>
+      <Bouton href={PAGES.regles[langue]}>{t.boutonRegles}</Bouton>
+      <Bouton href={PAGES.univers[langue]} variante="contour">{t.boutonUnivers}</Bouton>
     </div>
-    <a class="defiler" href="#suite" aria-label="Voir la suite"><Icone nom="chevron-down" /></a>
+    <a class="defiler" href="#suite" aria-label={t.suite}><Icone nom="chevron-down" /></a>
   </div>
-  <button class="pause" type="button" aria-label="Mettre l'animation en pause" hidden>
+  <button class="pause" type="button" aria-label={t.pause} data-pause={t.pause} data-relance={t.relance} hidden>
     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="icone-pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /><path class="icone-lecture" d="M3 1.5 14 8 3 14.5z" /></svg>
   </button>
   </div>
@@ -130,7 +131,7 @@ const groupes = [lettres.slice(0, 5), lettres.slice(5)]; // BLOOD puis MAN, sur 
     bouton.addEventListener('click', () => {
       enPause = !enPause;
       bouton.classList.toggle('en-pause', enPause);
-      bouton.setAttribute('aria-label', enPause ? "Relancer l'animation" : "Mettre l'animation en pause");
+      bouton.setAttribute('aria-label', enPause ? bouton.dataset.relance : bouton.dataset.pause);
       arreter();
       if (enPause) lettres.forEach((l) => montrer(l, 0));
       else avancer();

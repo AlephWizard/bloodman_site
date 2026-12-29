@@ -2,8 +2,8 @@
 // L'écran est coupé en deux. À gauche le système, à droite les trois premiers pas à cliquer.
 // Les deux côtés partagent les mêmes rangées, leurs lignes tombent donc toujours en face.
 import Icone from '../Icone.astro';
-import textes from '../../textes/accueil.json';
-const { reglesUnifiees: systeme, premiersPas: pas } = textes;
+import { langueDe, textesDe } from '../../outils/langue.js';
+const { reglesUnifiees: systeme, premiersPas: pas } = textesDe('accueil', langueDe(Astro.url));
 ---
 <section id="suite">
   <div class="cote">

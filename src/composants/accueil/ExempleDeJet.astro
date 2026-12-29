@@ -2,8 +2,8 @@
 // Un exemple de jet. Deux D10 en 3D roulent dans la section, puis la case du résultat s'allume.
 // Les dés sont dans src/outils/des.js.
 import Icone from '../Icone.astro';
-import textes from '../../textes/accueil.json';
-const t = textes.exemple;
+import { langueDe, textesDe } from '../../outils/langue.js';
+const t = textesDe('accueil', langueDe(Astro.url)).exemple;
 const cases = Array.from({ length: 100 }, (_, i) => i + 1);
 ---
 <section class="jet sombre" data-valeur={t.valeur} data-issues={JSON.stringify(t.issues)} data-relance={t.boutonRelance}>
@@ -22,7 +22,7 @@ const cases = Array.from({ length: 100 }, (_, i) => i + 1);
       <div class="grille">
         {cases.map((n) => <span class:list={{ reussi: n <= t.valeur, extreme: n <= 5 || n >= 96 }}>{n}</span>)}
       </div>
-      <p class="legende"><span class="cle reussi"></span>Réussite, de 1 à {t.valeur}<span class="cle"></span>Échec, de {t.valeur + 1} à 100</p>
+      <p class="legende"><span class="cle reussi"></span>{t.legende.reussite} {t.valeur}<span class="cle"></span>{t.legende.echec} {t.valeur + 1} {t.legende.a} 100</p>
     </div>
   </div>
   <canvas aria-hidden="true"></canvas>

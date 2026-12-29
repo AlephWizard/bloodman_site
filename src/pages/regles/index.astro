@@ -10,33 +10,43 @@ import Caracteristiques from '../../composants/regles/Caracteristiques.astro';
 import Icone from '../../composants/Icone.astro';
 import { enrichir } from '../../outils/icones.js';
 import iconesTitres from '../../data/icones-titres.json';
-import chapitres from '../../data/chapitres.json';
 import liens from '../../data/liens.json';
-import textes from '../../textes/regles.json';
+import { chapitresDe, collectionDe, langueDe, PAGES, textesDe } from '../../outils/langue.js';
+
+const langue = langueDe(Astro.url);
+const textes = textesDe('regles', langue);
 
 const sections = await Promise.all(
-  [{ adresse: 'introduction', titre: 'Introduction', icone: 'book-open' }, ...chapitres].map(async (c) => {
-    const fichier = await getEntry('regles', c.adresse);
+  [{ adresse: 'introduction', titre: textes.introduction, icone: 'book-open' }, ...chapitresDe(langue)].map(async (c) => {
+    const fichier = await getEntry(collectionDe('regles', langue), c.adresse);
+    if (!fichier) throw new Error(`Il manque la section ${c.adresse} des règles en ${langue}`);
     const aptitudes = c.adresse.startsWith('aptitudes-');
     const titres = fichier.rendered.metadata.headings.filter((h) => h.depth === 3);
-    if (c.adresse === 'caracteristiques') titres.unshift({ slug: 'les-neuf-caracteristiques', text: 'Les neuf caractéristiques' });
+    if (c.adresse === 'caracteristiques') titres.unshift({ slug: 'les-neuf-caracteristiques', text: textes.neufCaracteristiques });
     return { ...c, aptitudes, html: enrichir(fichier.rendered.html, iconesTitres), texte: fichier.body, sousTitres: aptitudes ? [] : titres };
   }),
 );
 // Titre, langue et licence de la page pour Google
-const donnees = { '@context': 'https://schema.org', '@type': 'WebPage', name: textes.titre, inLanguage: 'fr', license: textes.licence.adresse, url: new URL('/regles/', Astro.site) };
+const donnees = { '@context': 'https://schema.org', '@type': 'WebPage', name: textes.titre, inLanguage: langue, license: textes.licence.adresse, url: new URL(PAGES.regles[langue], Astro.site) };
 ---
 <Base titre={textes.titreGoogle} description={textes.description} donnees={donnees}>
   <div class="contenu page">
     <aside><SommaireLateral sections={sections} /></aside>
-    <article class="regles">
+    <article class="regles" data-lien={textes.lienVers}>
       <header>
         <h1>{textes.titre}</h1>
         <p>{textes.texte}</p>
         <Recherche />
+        {/* Seulement dans la version anglaise */}
+        {textes.traduction && (
+          <div class="licence">
+            <h2><Icone nom="comments" />{textes.traduction.titre}</h2>
+            <p>{textes.traduction.texte}</p>
+          </div>
+        )}
         <div class="licence">
           <h2><Icone nom="copy" />{textes.licence.titre}</h2>
-          <p>{textes.licence.avant} <a href={textes.licence.adresse} rel="license">{textes.licence.nom}</a>. {textes.licence.apres} {textes.licence.demande} à <a href={liens.contact}>{liens.contact.replace('mailto:', '')}</a>. {textes.licence.limite}</p>
+          <p>{textes.licence.avant} <a href={textes.licence.adresse} rel="license">{textes.licence.nom}</a>. {textes.licence.apres} {textes.licence.demande} {textes.licence.contact} <a href={liens.contact}>{liens.contact.replace('mailto:', '')}</a>. {textes.licence.limite}</p>
         </div>
       </header>
       {sections.map(({ adresse, titre, icone, html, aptitudes, texte }) => (
@@ -51,7 +61,7 @@ const donnees = { '@context': 'https://schema.org', '@type': 'WebPage', name: te
       <p class="manuel">{textes.manuel} <Bouton href={liens.amazon.bloodman}>{textes.boutonManuel}</Bouton></p>
     </article>
   </div>
-  <a class="haut" href="#contenu" aria-label="Retour en haut"><svg viewBox="0 0 12 8" width="16" height="11" aria-hidden="true"><path d="M1 6.5 6 1.5 11 6.5" fill="none" stroke="currentColor" stroke-width="2" /></svg></a>
+  <a class="haut" href="#contenu" aria-label={textes.haut}><svg viewBox="0 0 12 8" width="16" height="11" aria-hidden="true"><path d="M1 6.5 6 1.5 11 6.5" fill="none" stroke="currentColor" stroke-width="2" /></svg></a>
 </Base>
 
 <script>
@@ -60,7 +70,7 @@ const donnees = { '@context': 'https://schema.org', '@type': 'WebPage', name: te
     const lien = document.createElement('a');
     lien.href = `#${titre.id}`;
     lien.className = 'ancre';
-    lien.setAttribute('aria-label', `Lien vers ${titre.textContent}`);
+    lien.setAttribute('aria-label', `${document.querySelector('.regles').dataset.lien} ${titre.textContent}`);
     titre.append(lien);
   });
 </script>

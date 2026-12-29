@@ -1,0 +1,23 @@
+{
+  "titreGoogle": "Mentions légales | Bloodman",
+  "description": "Mentions légales du site Bloodman.",
+  "titre": "Mentions légales",
+  "editeur": {
+    "titre": "Éditeur",
+    "texte": "Abel Guillouet, en auto-édition"
+  },
+  "hebergement": {
+    "titre": "Hébergement",
+    "texte": "GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis."
+  },
+  "droits": {
+    "titre": "Droits",
+    "lireLicence": "Lire la licence",
+    "icones": "Les icônes viennent de <a href=\"https://fontawesome.com\">Font Awesome Free</a>, sous <a href=\"https://creativecommons.org/licenses/by/4.0/deed.fr\">licence CC BY 4.0</a>.",
+    "logos": "Les logos de Foundry VTT et de Let's Role appartiennent à leurs propriétaires. Ils indiquent seulement où jouer à Bloodman."
+  },
+  "donnees": {
+    "titre": "Données personnelles",
+    "texte": "La fiche de personnage est enregistrée uniquement dans votre navigateur. Elle ne nous est jamais envoyée."
+  }
+}

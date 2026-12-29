@@ -1,0 +1,23 @@
+{
+  "titreGoogle": "Legal notice | Bloodman",
+  "description": "Legal notice of the Bloodman website.",
+  "titre": "Legal notice",
+  "editeur": {
+    "titre": "Publisher",
+    "texte": "Abel Guillouet, self-published"
+  },
+  "hebergement": {
+    "titre": "Hosting",
+    "texte": "GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States."
+  },
+  "droits": {
+    "titre": "Rights",
+    "lireLicence": "Read the license",
+    "icones": "The icons come from <a href=\"https://fontawesome.com\">Font Awesome Free</a>, under the <a href=\"https://creativecommons.org/licenses/by/4.0/deed.en\">CC BY 4.0 license</a>.",
+    "logos": "The Foundry VTT and Let's Role logos belong to their owners. They only show where you can play Bloodman."
+  },
+  "donnees": {
+    "titre": "Personal data",
+    "texte": "The character sheet is saved only in your browser. It is never sent to us."
+  }
+}

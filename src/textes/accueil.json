@@ -5,7 +5,10 @@
     "sousTitreGoogle": "jeu de rôle générique au D100",
     "texte": "Bloodman, un jeu de rôle simple et flexible au D100. Apprenez les règles une fois, puis jouez dans le monde que vous voulez.",
     "boutonRegles": "Lire les règles",
-    "boutonUnivers": "Découvrir les univers"
+    "boutonUnivers": "Découvrir les univers",
+    "suite": "Voir la suite",
+    "pause": "Mettre l'animation en pause",
+    "relance": "Relancer l'animation"
   },
   "reglesUnifiees": {
     "titre": [
@@ -74,6 +77,11 @@
         "titre": "Arthur n'a pas réussi, échec critique !",
         "texte": "Il tombe dans le gouffre et son vice prend le dessus."
       }
+    },
+    "legende": {
+      "reussite": "Réussite, de 1 à",
+      "echec": "Échec, de",
+      "a": "à"
     }
   },
   "sommaire": {

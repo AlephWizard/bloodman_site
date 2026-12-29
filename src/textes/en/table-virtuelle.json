@@ -1,0 +1,26 @@
+{
+  "titreGoogle": "Bloodman on virtual tabletops | Foundry VTT and Let's Role",
+  "description": "Play the Bloodman roleplaying game online with Foundry VTT or Let's Role. How to install the free Foundry system, GitHub links and modules.",
+  "titre": "Virtual tabletop",
+  "texte": "Are your players far away? Play Bloodman online, with the sheet and the dice on your screen.",
+  "foundry": {
+    "titre": "Foundry VTT",
+    "texte": "The Bloodman system for Foundry VTT is available on GitHub. It is designed for version 14.",
+    "etapes": [
+      "Open Foundry VTT, then the “Game Systems” tab.",
+      "Click “Install System”.",
+      "Paste the address below into the manifest field, then start the installation."
+    ],
+    "adresse": "Manifest address",
+    "copier": "Copy",
+    "copie": "Copied",
+    "depot": "View on GitHub",
+    "aide": "Report a problem",
+    "modules": "See the other modules"
+  },
+  "letsRole": {
+    "titre": "Let's Role",
+    "texte": "The Bloodman system is published on Let's Role, a virtual tabletop that runs directly in your browser, with nothing to install.",
+    "bouton": "View Bloodman on Let's Role"
+  }
+}

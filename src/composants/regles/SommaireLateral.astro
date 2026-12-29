@@ -1,12 +1,13 @@
 ---
 // Sommaire. Fixe sur le côté sur ordinateur, repliable en haut de page sur téléphone.
 import liens from '../../data/liens.json';
-import textes from '../../textes/regles.json';
+import { langueDe, textesDe } from '../../outils/langue.js';
+const textes = textesDe('regles', langueDe(Astro.url));
 const { sections } = Astro.props;
 ---
 <details class="sommaire" open>
-  <summary>Sommaire</summary>
-  <nav aria-label="Sommaire des règles">
+  <summary>{textes.sommaire}</summary>
+  <nav aria-label={textes.sommaireComplet}>
     <ol>
       {sections.map((s) => (
         <li>

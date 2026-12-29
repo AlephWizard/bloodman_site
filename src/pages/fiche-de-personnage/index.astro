@@ -3,8 +3,11 @@
 import Base from '../../mises-en-page/Base.astro';
 import Icone from '../../composants/Icone.astro';
 import Logo from '../../assets/bloodman.svg';
-import caracs from '../../data/caracteristiques.json';
-import t from '../../textes/fiche.json';
+import { caracteristiquesDe, langueDe, textesDe } from '../../outils/langue.js';
+const langue = langueDe(Astro.url);
+const caracs = caracteristiquesDe(langue);
+const t = textesDe('fiche', langue);
+const c = t.champs;
 ---
 <Base titre={t.titreGoogle} description={t.description}>
   <div class="page">
@@ -22,65 +25,65 @@ import t from '../../textes/fiche.json';
       </div>
     </header>
 
-    <form id="fiche" autocomplete="off">
-      <div class="titre-fiche"><Logo role="img" aria-label="Bloodman" /><span>Feuille de personnage</span></div>
+    <form id="fiche" autocomplete="off" data-messages={JSON.stringify(t.messages)}>
+      <div class="titre-fiche"><Logo role="img" aria-label="Bloodman" /><span>{c.feuille}</span></div>
 
       <div class="identite">
-        <label>Nom <input name="nom" /></label>
-        <label>Archétype <input name="archetype" /></label>
-        <label>Vice <input name="vice" /></label>
-        <label>États <input name="etats" /></label>
+        <label>{c.nom} <input name="nom" /></label>
+        <label>{c.archetype} <input name="archetype" /></label>
+        <label>{c.vice} <input name="vice" /></label>
+        <label>{c.etats} <input name="etats" /></label>
         <div class="jauges">
-          <fieldset><legend><Icone nom="heart-pulse" />Vie</legend><input name="pv" inputmode="numeric" aria-label="Points de vie actuels" /> / <input name="pv-max" readonly aria-label="Points de vie maximum, calculés" /> max</fieldset>
-          <fieldset><legend><Icone nom="bolt" />Puissance</legend><input name="pp" inputmode="numeric" aria-label="Points de puissance actuels" /> / <input name="pp-max" readonly aria-label="Points de puissance maximum, calculés" /> max</fieldset>
+          <fieldset><legend><Icone nom="heart-pulse" />{c.vie}</legend><input name="pv" inputmode="numeric" aria-label={c.pv} /> / <input name="pv-max" readonly aria-label={c.pvMax} /> max</fieldset>
+          <fieldset><legend><Icone nom="bolt" />{c.puissance}</legend><input name="pp" inputmode="numeric" aria-label={c.pp} /> / <input name="pp-max" readonly aria-label={c.ppMax} /> max</fieldset>
         </div>
         <p class="ecran">{t.calcul}</p>
       </div>
 
       <fieldset class="caracs">
-        <legend>Caractéristiques</legend>
-        <p class="ecran compteur" aria-live="polite"><strong id="reste">140</strong> points restants sur 410</p>
+        <legend>{c.caracteristiques}</legend>
+        <p class="ecran compteur" aria-live="polite"><strong id="reste">140</strong> {c.reste}</p>
         <progress class="ecran" id="jauge" max="410" value="270" aria-hidden="true"></progress>
         <ul>
-          {caracs.map((c) => (
+          {caracs.map((k) => (
             <li>
-              <span class="xp">XP {[1, 2, 3].map((n) => <input type="checkbox" name={`xp-${c.code}-${n}`} aria-label={`${c.nom}, case d'expérience ${n}`} />)}</span>
-              <input class="valeur" type="number" min="30" max="65" value="30" name={c.code} id={c.code} />
-              <label for={c.code}><Icone nom={c.icone} />{c.nom} <small>{c.code}</small></label>
-              <span class="bonus" data-code={c.code}></span>
+              <span class="xp">XP {[1, 2, 3].map((n) => <input type="checkbox" name={`xp-${k.cle}-${n}`} aria-label={`${k.nom}, ${c.caseXp} ${n}`} />)}</span>
+              <input class="valeur" type="number" min="30" max="65" value="30" name={k.cle} id={k.cle} data-code={k.code} />
+              <label for={k.cle}><Icone nom={k.icone} />{k.nom} <small>{k.code}</small></label>
+              <span class="bonus" data-code={k.cle}></span>
             </li>
           ))}
         </ul>
         <div class="choix">
-          <label>Bonus d'archétype
-            <select name="bonus"><option value="">Aucun</option>{caracs.map((c) => <option value={c.code}>{c.nom}</option>)}</select>
+          <label>{c.bonus}
+            <select name="bonus"><option value="">{c.aucun}</option>{caracs.map((k) => <option value={k.cle}>{k.nom}</option>)}</select>
           </label>
-          <label>Valeur (%) <input type="number" min="0" name="bonus-valeur" /></label>
+          <label>{c.valeur} <input type="number" min="0" name="bonus-valeur" /></label>
         </div>
         <p class="ecran avis" id="avis" aria-live="polite"></p>
       </fieldset>
 
       <div class="capacites">
-        <label class="noir">Aptitudes <textarea name="aptitudes"></textarea></label>
-        <label class="noir">Pouvoirs <textarea name="pouvoirs"></textarea></label>
+        <label class="noir">{c.aptitudes} <textarea name="aptitudes"></textarea></label>
+        <label class="noir">{c.pouvoirs} <textarea name="pouvoirs"></textarea></label>
       </div>
 
       <div class="equipement">
-        <label>Armes et dégâts (DEG) <textarea name="armes"></textarea></label>
-        <label>Projectiles <input name="projectiles" /></label>
-        <label>Protections et points d'armure (PA) <textarea name="protections"></textarea></label>
-        <label>Objets divers <textarea name="objets"></textarea></label>
+        <label>{c.armes} <textarea name="armes"></textarea></label>
+        <label>{c.projectiles} <input name="projectiles" /></label>
+        <label>{c.protections} <textarea name="protections"></textarea></label>
+        <label>{c.objets} <textarea name="objets"></textarea></label>
       </div>
 
       <div class="description">
-        <label>Description physique <textarea name="description"></textarea></label>
+        <label>{c.description} <textarea name="description"></textarea></label>
         <div class="ligne">
-          <label>Origine <input name="origine" /></label><label>Poids <input name="poids" /></label><label>Taille <input name="taille" /></label><label>Âge <input name="age" /></label><label>XP Voyage <input name="xp-voyage" /></label>
+          <label>{c.origine} <input name="origine" /></label><label>{c.poids} <input name="poids" /></label><label>{c.taille} <input name="taille" /></label><label>{c.age} <input name="age" /></label><label>{c.xpVoyage} <input name="xp-voyage" /></label>
         </div>
-        <label>Historique <textarea name="historique"></textarea></label>
+        <label>{c.historique} <textarea name="historique"></textarea></label>
       </div>
 
-      <label class="notes">Notes <textarea name="notes"></textarea></label>
+      <label class="notes">{c.notes} <textarea name="notes"></textarea></label>
     </form>
     <button class="effacer ecran" type="button" id="effacer">{t.effacer}</button>
   </div>
@@ -88,6 +91,7 @@ import t from '../../textes/fiche.json';
 
 <script>
   const fiche = document.querySelector('#fiche');
+  const textes = JSON.parse(fiche.dataset.messages); // messages dans la langue de la page
   const CLE = 'bloodman-fiche'; // nom de la sauvegarde dans le navigateur
   const CODES = [...fiche.querySelectorAll('.valeur')].map((c) => c.name);
 
@@ -102,7 +106,7 @@ import t from '../../textes/fiche.json';
     // La valeur du bonus change selon l'univers, le joueur la note lui-même
     const bonus = fiche.elements.bonus.value;
     const points = Number(fiche.elements['bonus-valeur'].value);
-    fiche.querySelectorAll('.bonus').forEach((b) => { b.textContent = points && b.dataset.code === bonus ? `+${points} %` : ''; });
+    fiche.querySelectorAll('.bonus').forEach((b) => { b.textContent = points && b.dataset.code === bonus ? `+${points}${textes.pourcent}` : ''; });
 
     // Vie max = Physique ÷ 5, Puissance max = Esprit ÷ 5, arrondis, bonus d'archétype compris
     const maximum = (code) => {
@@ -113,7 +117,7 @@ import t from '../../textes/fiche.json';
     fiche.elements['pp-max'].value = maximum('ESP');
 
     const hors = CODES.filter((code) => !fiche.elements[code].checkValidity() || fiche.elements[code].value === '');
-    document.querySelector('#avis').textContent = hors.length ? `Valeur conseillée entre 30 et 65. À voir avec votre MJ pour ${hors.join(', ')}.` : '';
+    document.querySelector('#avis').textContent = hors.length ? textes.avis.replace('{liste}', hors.map((code) => fiche.elements[code].dataset.code).join(', ')) : '';
   };
 
   // Lit tous les champs de la fiche
@@ -152,10 +156,10 @@ import t from '../../textes/fiche.json';
     lien.href = URL.createObjectURL(new Blob([contenu], { type: 'application/json' }));
     // Le nom du fichier perd ses accents et ses caractères spéciaux
     const simple = nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    lien.download = `bloodman-${simple || 'personnage'}.json`;
+    lien.download = `bloodman-${simple || textes.sansNom}.json`;
     lien.click();
     setTimeout(() => URL.revokeObjectURL(lien.href), 1000);
-    message(`Fiche enregistrée dans ${lien.download}, avec vos téléchargements.`);
+    message(textes.enregistree.replace('{fichier}', () => lien.download));
   });
 
   // Relit un fichier enregistré par le bouton précédent
@@ -168,12 +172,12 @@ import t from '../../textes/fiche.json';
     try {
       const { jeu, fiche: donnees } = JSON.parse(await choisi.text());
       if (jeu !== 'Bloodman' || !donnees || typeof donnees !== 'object') throw new Error();
-      if (!confirm('Ouvrir cette fiche ? Elle remplacera celle qui est affichée.')) return;
+      if (!confirm(textes.remplacer)) return;
       remplir(donnees);
       memoriser();
-      message(`${choisi.name} est ouvert.`);
+      message(textes.ouverte.replace('{fichier}', () => choisi.name));
     } catch {
-      message("Ce fichier n'est pas une fiche Bloodman. Choisissez un fichier .json enregistré ici.");
+      message(textes.invalide);
     }
   });
 
@@ -184,7 +188,7 @@ import t from '../../textes/fiche.json';
   addEventListener('beforeprint', () => { document.title = ['Bloodman', fiche.elements.nom.value.trim()].filter(Boolean).join(' - '); });
   addEventListener('afterprint', () => { document.title = titrePage; });
   document.querySelector('#effacer').addEventListener('click', () => {
-    if (!confirm('Effacer toute la fiche ?')) return;
+    if (!confirm(textes.effacer)) return;
     fiche.reset();
     try { localStorage.removeItem(CLE); } catch {}
     calculer();

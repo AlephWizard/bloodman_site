@@ -10,11 +10,13 @@ const t = textes.erreur404;
       <h1>{t.titre}</h1>
       <p>{t.texte}</p>
       <Bouton href="/">{t.bouton}</Bouton>
+      <p class="anglais" lang="en">This page does not exist. <a href="/en/">Go to the English home page</a></p>
     </div>
   </section>
 </Base>
 <style>
   section { display: grid; align-items: center; min-height: 85svh; padding-block: var(--hauteur-menu); background: var(--noir); color: var(--blanc); }
   h1 { font-size: var(--taille-univers); }
+  .contenu .anglais { margin-block: 2.5rem 0; font-size: 1rem; }
   p { max-width: 32rem; margin-block: 1.5rem 2.5rem; font-size: var(--taille-intro); }
 </style>

@@ -10,8 +10,19 @@
     "avant": "Vous pouvez copier, modifier et distribuer ce texte dans le cadre de la licence",
     "apres": "Citez Bloodman et son auteur, indiquez vos changements et n'en faites pas un usage commercial. Si vous publiez quelque chose, prévenez l'auteur, ça lui fera plaisir.",
     "demande": "Pour tout autre usage, demandez l'accord de l'auteur",
-    "limite": "Les illustrations, les univers et les manuels ne sont pas concernés."
+    "limite": "Les illustrations, les univers et les manuels ne sont pas concernés.",
+    "contact": "à"
   },
   "manuel": "Envie d'aller plus loin ? Le manuel Bloodman vous attend.",
-  "boutonManuel": "En savoir plus"
+  "boutonManuel": "En savoir plus",
+  "introduction": "Introduction",
+  "neufCaracteristiques": "Les neuf caractéristiques",
+  "sommaire": "Sommaire",
+  "sommaireComplet": "Sommaire des règles",
+  "recherche": "Rechercher dans les règles",
+  "aucunResultat": "Aucun résultat",
+  "filtre": "Afficher seulement les aptitudes améliorables",
+  "ameliorable": "Améliorable",
+  "haut": "Retour en haut",
+  "lienVers": "Lien vers"
 }

@@ -1,9 +1,11 @@
 ---
 // Les neuf caractéristiques. Les textes sont dans src/data/caracteristiques.json.
 import Icone from '../Icone.astro';
-import caracs from '../../data/caracteristiques.json';
+import { caracteristiquesDe, langueDe, textesDe } from '../../outils/langue.js';
+const langue = langueDe(Astro.url);
+const caracs = caracteristiquesDe(langue);
 ---
-<h3 id="les-neuf-caracteristiques"><Icone nom="chart-simple" />Les neuf caractéristiques</h3>
+<h3 id="les-neuf-caracteristiques"><Icone nom="chart-simple" />{textesDe('regles', langue).neufCaracteristiques}</h3>
 <dl>
   {caracs.map((c) => (
     <div>

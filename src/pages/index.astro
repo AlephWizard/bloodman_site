@@ -6,7 +6,8 @@ import Commencer from '../composants/accueil/Commencer.astro';
 import ExempleDeJet from '../composants/accueil/ExempleDeJet.astro';
 import SommaireDesRegles from '../composants/accueil/SommaireDesRegles.astro';
 import Communaute from '../composants/accueil/Communaute.astro';
-import textes from '../textes/accueil.json';
+import { langueDe, textesDe } from '../outils/langue.js';
+const textes = textesDe('accueil', langueDe(Astro.url));
 ---
 <Base titre={textes.titreGoogle} description={textes.description} surFondSombre>
   <Arrivee />

@@ -3,14 +3,17 @@
 import '../styles/global.css';
 import Menu from '../composants/Menu.astro';
 import PiedDePage from '../composants/PiedDePage.astro';
+import { langueDe, textesDe, versionsDe } from '../outils/langue.js';
 // donnees : informations en plus pour Google, au format schema.org
 const { titre, description, surFondSombre = false, indexer = true, donnees } = Astro.props;
+const langue = langueDe(Astro.url);
+const versions = versionsDe(Astro.url);
 const adresse = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/partage.jpg', Astro.site);
-const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Bloodman', url: Astro.site, inLanguage: 'fr' };
+const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Bloodman', url: Astro.site, inLanguage: langue };
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={langue}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -19,13 +22,21 @@ const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Bloo
     {/* Prouve à Google Search Console que le site est à nous. Ne pas retirer. */}
     <meta name="google-site-verification" content="VLYvXRvvWwQixoNvtfHKMb1XsIwG9p9ZJf_da5btlPs" />
     {indexer ? <link rel="canonical" href={adresse} /> : <meta name="robots" content="noindex" />}
+    {/* Indique à Google où se trouve la même page dans l'autre langue */}
+    {versions && (
+      <>
+        <link rel="alternate" hreflang="fr" href={new URL(versions.fr, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(versions.en, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(versions.fr, Astro.site)} />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#000000" />
 
     <!-- Aperçu quand on partage un lien sur Discord ou les réseaux -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Bloodman" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={langue === 'en' ? 'en_US' : 'fr_FR'} />
     <meta property="og:title" content={titre} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={adresse} />
@@ -35,7 +46,7 @@ const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Bloo
     <script is:inline type="application/ld+json" set:html={JSON.stringify(donnees ?? site)} />
   </head>
   <body>
-    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <a class="lien-evitement" href="#contenu">{textesDe('commun', langue).evitement}</a>
     <Menu surFondSombre={surFondSombre} />
     <main id="contenu"><slot /></main>
     <PiedDePage />

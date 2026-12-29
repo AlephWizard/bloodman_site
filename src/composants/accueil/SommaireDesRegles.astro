@@ -4,9 +4,9 @@
 import Icone from '../Icone.astro';
 import Illustration from '../Illustration.astro';
 import livret from '../../assets/images/table-des-matieres.webp';
-import textes from '../../textes/accueil.json';
-import chapitres from '../../data/chapitres.json';
-const t = textes.sommaire;
+import { chapitresDe, langueDe, PAGES, textesDe } from '../../outils/langue.js';
+const langue = langueDe(Astro.url);
+const t = textesDe('accueil', langue).sommaire;
 ---
 <section class="section">
   <div class="contenu">
@@ -22,8 +22,8 @@ const t = textes.sommaire;
         <div>
           <h3>{g.titre}</h3>
           <ul>
-            {chapitres.filter((c) => c.groupe === g.id).map((c) => (
-              <li><a href={`/regles/#${c.adresse}`}><span>{c.titre}</span><Icone nom={c.icone} /></a></li>
+            {chapitresDe(langue).filter((c) => c.groupe === g.id).map((c) => (
+              <li><a href={`${PAGES.regles[langue]}#${c.adresse}`}><span>{c.titre}</span><Icone nom={c.icone} /></a></li>
             ))}
           </ul>
         </div>

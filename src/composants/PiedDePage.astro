@@ -1,11 +1,15 @@
 ---
-import textes from '../textes/commun.json';
+import { langueDe, PAGES, textesDe } from '../outils/langue.js';
 import liens from '../data/liens.json';
 import Icone from './Icone.astro';
 import Logo from '../assets/bloodman.svg';
+const langue = langueDe(Astro.url);
+const textes = textesDe('commun', langue);
+const { menu, pied } = textes;
+const page = (nom) => PAGES[nom][langue];
 const navigation = [
-  ['Règles', '/regles/'], ['Table virtuelle', '/table-virtuelle/'], ['Univers', '/univers/'], ['Fiche de personnage', '/fiche-de-personnage/'],
-  ['Discord', liens.discord], ['Soutenir sur Tipeee', liens.tipeee], ['Contact', liens.contact], ['Vous êtes éditeur ?', '/univers/#editeur'], ['Mentions légales', '/mentions-legales/'],
+  [menu.regles, page('regles')], [menu.tableVirtuelle, page('tableVirtuelle')], [menu.univers, page('univers')], [menu.fiche, page('fiche')],
+  ['Discord', liens.discord], [pied.tipeee, liens.tipeee], [pied.contact, liens.contact], [pied.editeur, `${page('univers')}#editeur`], [pied.mentions, page('mentions')],
 ];
 ---
 <footer class="sombre">

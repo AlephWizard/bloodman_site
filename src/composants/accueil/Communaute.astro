@@ -3,8 +3,8 @@ import { Image } from 'astro:assets';
 import Bouton from '../Bouton.astro';
 import coeur from '../../assets/images/coeur-blanc.webp';
 import liens from '../../data/liens.json';
-import textes from '../../textes/accueil.json';
-const t = textes.communaute;
+import { langueDe, textesDe } from '../../outils/langue.js';
+const t = textesDe('accueil', langueDe(Astro.url)).communaute;
 ---
 <section class="sombre">
   <div class="contenu">

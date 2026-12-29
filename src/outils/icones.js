@@ -29,8 +29,8 @@ const dessinerDes = (texte) =>
 // Prépare le texte d'une section des règles
 export const enrichir = (html, iconesTitres) =>
   html
-    // « Terme : explication » devient un terme en gras, avec l'explication dessous
-    .replace(/<p><strong>([^<]+)<\/strong> : (.)/g, (_, terme, lettre) => `<p class="definition"><strong>${terme}</strong>${lettre.toUpperCase()}`)
+    // « Terme : explication » (ou « Term: explanation » en anglais) devient un terme en gras, avec l'explication dessous
+    .replace(/<p><strong>([^<]+)<\/strong> ?: (.)/g, (_, terme, lettre) => `<p class="definition"><strong>${terme}</strong>${lettre.toUpperCase()}`)
     // Une icône devant les titres listés dans src/data/icones-titres.json
     .replace(/(<h3[^>]*>)(.*?)(<\/h3>)/g, (tout, debut, titre, fin) => {
       const nom = iconesTitres[titre.replace(/&#39;|&#x27;|’/g, "'")];

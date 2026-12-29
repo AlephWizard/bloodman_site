@@ -1,10 +1,12 @@
 ---
 // Recherche simple. Elle lit le texte déjà présent dans la page, sans fichier supplémentaire.
+import { langueDe, textesDe } from '../../outils/langue.js';
+const t = textesDe('regles', langueDe(Astro.url));
 ---
 <search class="recherche">
-  <label for="recherche">Rechercher dans les règles</label>
+  <label for="recherche">{t.recherche}</label>
   <input id="recherche" type="search" autocomplete="off" />
-  <ul id="resultats" aria-live="polite"></ul>
+  <ul id="resultats" data-vide={t.aucunResultat} aria-live="polite"></ul>
 </search>
 
 <script>
@@ -39,7 +41,7 @@
       ligne.append(lien);
       resultats.append(ligne);
     });
-    if (!trouves.length) resultats.append(Object.assign(document.createElement('li'), { textContent: 'Aucun résultat' }));
+    if (!trouves.length) resultats.append(Object.assign(document.createElement('li'), { textContent: resultats.dataset.vide }));
   });
 
   // Un clic sur un résultat, ou la touche Échap, vide la recherche

@@ -1,7 +1,8 @@
-// Typographie française, appliquée à toutes les pages au moment de la construction.
-// - espace insécable avant : ; ? ! % » et après «, et entre un nombre et son unité
+// Typographie appliquée à toutes les pages au moment de la construction.
+// - en français seulement, espace insécable avant : ; ? ! % » et après «, et entre un nombre et son unité
 // - les deux derniers mots d'un paragraphe restent ensemble, pour éviter un mot seul sur sa ligne
 import { defineMiddleware } from 'astro:middleware';
+import { langueDe } from './outils/langue.js';
 
 const NBSP = '\u00a0';
 // Ce qu'il ne faut pas modifier : commentaires, scripts, styles, dessins, et les balises elles-mêmes
@@ -15,12 +16,12 @@ const espaces = (t) =>
     .replace(/(\d) (?=(?:h|m|mètres|points?|XP|PV|SP|heures?|munitions|secondes)\b|\d{3}\b)/g, `$1${NBSP}`)
     .replace(/\b(\d) (?=à \d)/g, `$1${NBSP}`);
 
-const mettreEnForme = (html) => {
+const mettreEnForme = (html, langue) => {
   const bouts = html.split(BALISES);
   return bouts
     .map((bout, i) => {
       if (i % 2 || !bout.trim()) return bout;
-      const texte = espaces(bout);
+      const texte = langue === 'fr' ? espaces(bout) : bout;
       const suivante = bouts[i + 1] ?? '';
       if (!FIN_DE_BLOC.test(suivante) || texte.trim().split(/\s+/).length < 5) return texte;
       // Seulement si les deux derniers mots sont courts, sinon la ligne deviendrait trop rigide
@@ -32,5 +33,5 @@ const mettreEnForme = (html) => {
 export const onRequest = defineMiddleware(async (contexte, suite) => {
   const reponse = await suite();
   if (!reponse.headers.get('content-type')?.includes('text/html')) return reponse;
-  return new Response(mettreEnForme(await reponse.text()), { status: reponse.status, headers: reponse.headers });
+  return new Response(mettreEnForme(await reponse.text(), langueDe(contexte.url)), { status: reponse.status, headers: reponse.headers });
 });

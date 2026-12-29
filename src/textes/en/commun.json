@@ -1,0 +1,24 @@
+{
+  "signature": "Bloodman, the roleplaying game that adapts to your worlds.",
+  "droits": "© Bloodman. All rights reserved. The texts, illustrations and settings on this site may not be reused without permission.",
+  "licence": "Only the text of the public rules is shared under the Creative Commons BY-NC 4.0 license.",
+  "evitement": "Skip to content",
+  "menu": {
+    "titre": "Main menu",
+    "ouvrir": "Menu",
+    "fermer": "Close",
+    "sousMenu": "Submenu",
+    "logo": "Bloodman, home",
+    "accueil": "Home",
+    "regles": "Rules",
+    "tableVirtuelle": "Virtual tabletop",
+    "univers": "Settings",
+    "fiche": "Character sheet"
+  },
+  "pied": {
+    "tipeee": "Support us on Tipeee",
+    "contact": "Contact",
+    "editeur": "Are you a publisher?",
+    "mentions": "Legal notice"
+  }
+}
