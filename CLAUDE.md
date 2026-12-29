@@ -38,6 +38,7 @@ Site de Bloodman, un jeu de rôle au D100. Réponds en français, avec des expli
 - JavaScript au minimum, sans framework, avec des commentaires en français
 - Règles et univers en fichiers Markdown
 - Liens Amazon, Discord et réseaux regroupés dans `src/data/liens.json`
+- Pas de publicité. Un lien Tipeee discret, seulement dans le pied de page
 - Pas de WordPress, de base de données, de comptes ni de paiement
 - Entretien le plus simple possible
 
