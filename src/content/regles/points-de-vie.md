@@ -20,9 +20,9 @@ Les premiers soins font regagner des points de vie immédiatement, avec un **tes
 
 ##### Les conditions de soins
 
-**Conditions confortables (+10 %)** : Les soins sont prodigués avec tout le matériel nécessaire dans un endroit propre.
+**Conditions idéales (+10 %)** : Les soins sont prodigués avec tout le matériel nécessaire dans un endroit propre.
 
-**Conditions idéales (+5 %)** : Les soins sont réalisés avec des moyens limités, mais dans un environnement acceptable.
+**Conditions confortables (+5 %)** : Les soins sont réalisés avec des moyens limités, mais dans un environnement acceptable.
 
 **Conditions difficiles (-5 %)** : Le matériel est rudimentaire ou l'environnement est inadapté (forêt, rue sale, montagne).
 
