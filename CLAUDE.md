@@ -75,6 +75,7 @@ Les textes des autres pages sont dans `src/textes/`. Après un changement dans `
 - Boutons partagés dans `src/styles/global.css` (classe `bouton`), coins arrondis et aplats, jamais d'effet 3D ni d'ombre, variantes `contour` et `discord`
 - Accueil, le défilement plonge dans la barre du D du logo jusqu'au blanc (`Arrivee.astro`), puis la section `Commencer.astro` coupe l'écran en deux
 - Le logo animé reste en noir et blanc, sans rebond ni couleur
+- L'exemple de jet fait rouler deux D10 en 3D, sans bibliothèque (`src/outils/des.js`, avec la forme, le lancer et le dessin). Le hasard choisit le nombre, puis le chiffre est placé sur la face qui finit au-dessus
 - L'animation d'Arthur et du précipice a été retirée à la demande de l'auteur, après plusieurs versions refusées. L'exemple de jet garde le texte, le bouton et la grille de 100 cases. Ne redessine pas Arthur sans demande.
 - Ordre de l'accueil, voulu par l'auteur, soit Arrivee, Commencer, ExempleDeJet, SommaireDesRegles avec l'image de la table des matières, Communaute
 - Pas d'écran blanc vide après le zoom du logo, la section suivante apparaît dans le blanc de la lettre

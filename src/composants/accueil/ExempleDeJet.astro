@@ -1,5 +1,6 @@
 ---
-// Un exemple de jet. Le visiteur lance le dé, une case s'allume et le résultat s'affiche.
+// Un exemple de jet. Deux D10 en 3D roulent dans la section, puis la case du résultat s'allume.
+// Les dés sont dans src/outils/des.js.
 import Icone from '../Icone.astro';
 import textes from '../../textes/accueil.json';
 const t = textes.exemple;
@@ -10,6 +11,7 @@ const cases = Array.from({ length: 100 }, (_, i) => i + 1);
     <div>
       <h2>{t.titre}</h2>
       <p class="texte">{t.texte}</p>
+      <div class="piste"></div>
       <div class="resultat">
         <strong class="nombre" hidden></strong>
         <p aria-live="polite"><b class="issue">{t.question}</b><span class="suite"></span></p>
@@ -23,9 +25,12 @@ const cases = Array.from({ length: 100 }, (_, i) => i + 1);
       <p class="legende"><span class="cle reussi"></span>Réussite, de 1 à {t.valeur}<span class="cle"></span>Échec, de {t.valeur + 1} à 100</p>
     </div>
   </div>
+  <canvas aria-hidden="true"></canvas>
 </section>
 
 <script>
+  import { dessiner, lancer, poser } from '../../outils/des.js';
+
   const section = document.querySelector('.jet');
   const bouton = section.querySelector('.bouton');
   const cases = [...section.querySelectorAll('.grille span')];
@@ -46,8 +51,83 @@ const cases = Array.from({ length: 100 }, (_, i) => i + 1);
   // Réussite critique de 1 à 5, échec critique de 96 à 100
   const lire = (n) => (n <= 5 ? issues.critique : n >= 96 ? issues.echecCritique : n <= valeur ? issues.reussite : issues.echec);
 
-  const finir = () => {
-    const n = hasard();
+  /* Les dés. La toile couvre toute la section, ils s'arrêtent sur la piste. */
+  const toile = section.querySelector('canvas');
+  const piste = section.querySelector('.piste');
+  const ctx = toile.getContext('2d');
+  let affiches = [4, 2]; // chiffres montrés au repos, d'abord les dizaines
+  let roule = false;
+
+  // Mesure la section. L'unité des dés est leur rayon.
+  const mesurer = () => {
+    const cadre = section.getBoundingClientRect();
+    const zone = piste.getBoundingClientRect();
+    const rayon = Math.min(54, zone.height * 0.32);
+    const x = (zone.left - cadre.left) / rayon + 1.25;
+    const y = -(zone.top - cadre.top + zone.height / 2) / rayon;
+    return { largeur: cadre.width, hauteur: cadre.height, rayon, places: [[x, y + 0.08], [x + 2.6, y - 0.08]] };
+  };
+  const effacer = ({ largeur, hauteur }) => {
+    const densite = Math.min(2, devicePixelRatio);
+    if (toile.width !== Math.round(largeur * densite) || toile.height !== Math.round(hauteur * densite)) {
+      toile.width = Math.round(largeur * densite);
+      toile.height = Math.round(hauteur * densite);
+    }
+    ctx.setTransform(densite, 0, 0, densite, 0, 0);
+    ctx.clearRect(0, 0, largeur, hauteur);
+  };
+  const peindre = (des, rayon) => des.forEach((d, i) => d && dessiner(ctx, d, rayon, i === 0));
+  let repos; // les deux dés posés
+  const montrerRepos = () => {
+    if (roule) return;
+    const m = mesurer();
+    repos = poser(affiches, m.places);
+    effacer(m);
+    peindre(repos, m.rayon);
+  };
+
+  // Fait rouler les dés jusqu'au nombre tiré
+  const rouler = (n) => new Promise((fini) => {
+    affiches = [Math.floor((n % 100) / 10), n % 10]; // 00 et 0 donnent 100
+    const m = mesurer();
+    const { largeur, hauteur, rayon, places } = m;
+    const [L, H] = [largeur / rayon, hauteur / rayon];
+    // Ils arrivent par la droite sur ordinateur, par le bas à droite sur téléphone
+    const debout = largeur < 700;
+    const angle = Math.PI - (debout ? 0.95 : 0.12) + (Math.random() - 0.5) * 0.16;
+    const recul = debout ? (L - places[0][0]) / Math.cos(0.95) : L - places[0][0];
+    const jet = calme ? null : lancer({
+      chiffres: affiches, places, angle, recul: recul + 2,
+      dehors: ([x, y]) => x < -1.5 || x > L + 1.5 || y > 1.5 || y < -H - 1.5,
+    });
+    if (!jet) { montrerRepos(); fini(); return; }
+    roule = true;
+    const debut = performance.now();
+    const image = (maintenant) => {
+      const t = Math.max(0, (maintenant - debut) / 1000);
+      effacer(m);
+      // Les anciens dés s'effacent pendant que les nouveaux entrent
+      if (t < 0.2) { ctx.globalAlpha = 1 - t / 0.2; peindre(repos, rayon); ctx.globalAlpha = 1; }
+      const des = jet.image(t);
+      peindre(des, rayon);
+      if (t < jet.duree) return requestAnimationFrame(image);
+      repos = des;
+      roule = false;
+      fini();
+    };
+    requestAnimationFrame(image);
+  });
+
+  // Les chiffres attendent la police. Si la section change de taille, les dés posés sont redessinés.
+  document.fonts.load('700 20px Jost').then(() => {
+    let taille;
+    new ResizeObserver(() => {
+      const nouvelle = `${section.clientWidth} ${section.clientHeight}`;
+      if (nouvelle !== taille && piste.clientHeight) { taille = nouvelle; montrerRepos(); }
+    }).observe(section);
+  });
+
+  const finir = (n) => {
     montrer(n);
     section.querySelector('.issue').textContent = lire(n).titre;
     section.querySelector('.suite').textContent = lire(n).texte;
@@ -59,23 +139,21 @@ const cases = Array.from({ length: 100 }, (_, i) => i + 1);
   bouton.addEventListener('click', () => {
     bouton.disabled = true;
     section.classList.add('lance');
-    if (calme) return finir();
-    // La case allumée saute de plus en plus lentement avant de s'arrêter
-    let delai = 40;
-    const rouler = () => {
-      montrer(hasard());
-      delai *= 1.2;
-      setTimeout(delai < 240 ? rouler : finir, delai);
-    };
-    rouler();
+    cases.forEach((c) => c.classList.remove('tire'));
+    nombre.hidden = true;
+    const n = hasard();
+    rouler(n).then(() => finir(n));
   });
 </script>
 
 <style>
-  .jet { padding-block: clamp(5rem, 11vw, 10rem); background: var(--rouge); color: var(--blanc); }
+  canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+  /* La place où les dés s'arrêtent */
+  .piste { width: 100%; min-height: clamp(8rem, 12vw, 10rem); margin-top: 1rem; }
+  .jet { position: relative; padding-block: clamp(5rem, 11vw, 10rem); background: var(--rouge); color: var(--blanc); }
   .contenu { display: grid; gap: 2.5rem clamp(3rem, 8vw, 8rem); align-items: center; }
   .texte { max-width: 30rem; margin-top: 1rem; font-size: var(--taille-intro); line-height: 1.5; }
-  .resultat { display: flex; align-items: center; gap: 1.25rem; min-height: 5.5rem; margin-block: 1.25rem; }
+  .resultat { display: flex; align-items: center; gap: 1.25rem; min-height: 4.5rem; margin-block: 0.75rem 1.25rem; }
   .nombre { min-width: 1.75em; font: 700 4rem/1 var(--police-titre); font-variant-numeric: tabular-nums; }
   .nombre[hidden] { display: none; }
   .resultat p { max-width: 22rem; line-height: 1.4; transition: opacity var(--rapide); }
@@ -100,9 +178,12 @@ const cases = Array.from({ length: 100 }, (_, i) => i + 1);
     .contenu { grid-template-columns: 1fr 1fr; align-items: stretch; }
     .contenu > div:first-child { display: flex; flex-direction: column; align-items: flex-start; }
     h2 { margin-top: -0.2em; }
-    .resultat { margin-top: auto; }
     .bouton { margin-bottom: 2.6rem; }
-    .grille span { aspect-ratio: 1.6; }
+    /* La grille prend la hauteur de la colonne de gauche */
+    .tableau { display: flex; flex-direction: column; }
+    .grille { flex: 1; }
+    .grille span { aspect-ratio: auto; }
+    .piste { flex: 1; }
   }
   @media (max-width: 59.99rem) { .grille, .legende { max-width: 25rem; } }
 </style>

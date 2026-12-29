@@ -54,8 +54,8 @@
     "titre": "Un exemple de jet au D100",
     "texte": "Arthur veut sauter par-dessus le précipice. Il a 55 en Mouvement (MOU). Il doit donc faire 55 ou moins.",
     "question": "Arthur va-t-il réussir ?",
-    "bouton": "Lancer le dé",
-    "boutonRelance": "Relancer le dé",
+    "bouton": "Lancer les dés",
+    "boutonRelance": "Relancer les dés",
     "valeur": 55,
     "issues": {
       "critique": {
