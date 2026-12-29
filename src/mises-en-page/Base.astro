@@ -16,6 +16,8 @@ const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Bloo
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre}</title>
     <meta name="description" content={description} />
+    {/* Prouve à Google Search Console que le site est à nous. Ne pas retirer. */}
+    <meta name="google-site-verification" content="VLYvXRvvWwQixoNvtfHKMb1XsIwG9p9ZJf_da5btlPs" />
     {indexer ? <link rel="canonical" href={adresse} /> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#000000" />
