@@ -1,0 +1,12 @@
+{
+  "titreGoogle": "Univers de jeu de rôle Bloodman | Cyberpunk, viking, post-apo",
+  "description": "Quatre manuels de jeu de rôle pour un seul système au D100. Bloodman, Ghostline le cyberpunk, Ragnarök le viking et Terre Mutante le post-apocalyptique.",
+  "titre": "Bloodman se décline en plein d'univers",
+  "texte": "Actuellement, les univers disponibles sont les suivants. Chaque manuel est complet et s'utilise séparément. Changez de monde sans changer vos habitudes.",
+  "bouton": "Voir le livre sur Amazon",
+  "editeur": {
+    "titre": "Savez-vous que Bloodman cherche un éditeur ?",
+    "texte": "Le jeu est aujourd'hui auto-édité. S'il vous intéresse, écrivez à son auteur.",
+    "bouton": "Contacter l'auteur"
+  }
+}

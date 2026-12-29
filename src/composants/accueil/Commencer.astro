@@ -1,0 +1,61 @@
+---
+// L'écran est coupé en deux. À gauche le système, à droite les trois premiers pas à cliquer.
+// Les deux côtés partagent les mêmes rangées, leurs lignes tombent donc toujours en face.
+import Icone from '../Icone.astro';
+import textes from '../../textes/accueil.json';
+const { reglesUnifiees: systeme, premiersPas: pas } = textes;
+---
+<section id="suite">
+  <div class="cote">
+    <h2>{systeme.titre.map((ligne) => <span>{ligne} </span>)}</h2>
+    <ul>
+      {systeme.points.map((p) => <li><div class="rangee"><div><h3>{p.titre}</h3><p>{p.texte}</p></div></div></li>)}
+    </ul>
+  </div>
+  <div class="cote pas sombre">
+    <h2>{pas.titre.map((ligne) => <span>{ligne} </span>)}</h2>
+    <ol>
+      {pas.etapes.map((e, i) => (
+        <li>
+          <a class="rangee" href={e.lien}>
+            <span class="numero" aria-hidden="true">{i + 1}</span>
+            <div><h3>{e.titre}</h3><p>{e.texte}</p></div>
+            <Icone nom="arrow-right" />
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  section { scroll-margin-top: calc(-1rem - var(--hauteur-menu)); display: grid; background: var(--blanc); }
+  .cote { --gauche: var(--marge-page); --droite: var(--marge-page); padding-block: clamp(4rem, 7vw, 7rem) clamp(2.5rem, 4vw, 4rem); }
+  .pas { background: var(--encre); color: var(--blanc); }
+  h2 { padding: 0 var(--droite) clamp(2rem, 3.5vw, 3.5rem) var(--gauche); font-size: clamp(1.625rem, 0.9rem + 2vw, 3rem); line-height: 1.08; }
+  h2 span { display: block; }
+  h3 { font-size: 1.25rem; line-height: 1.25; }
+  p { max-width: 32rem; margin-top: 0.3rem; font-size: 1rem; line-height: 1.5; }
+  li { display: grid; }
+  .rangee { position: relative; display: flex; align-items: center; gap: 1.5rem; padding: 1.35rem var(--droite) 1.35rem var(--gauche); text-decoration: none; }
+  .rangee > div { flex: 1; }
+  /* Le trait fin au-dessus de chaque rangée */
+  .rangee::before { content: ''; position: absolute; top: 0; left: var(--gauche); right: var(--droite); height: 1px; background: var(--filet); }
+  .pas .rangee::before { background: #ffffff33; }
+
+  /* Au survol, un trait rouge se dessine sur le trait fin et la flèche se remplit */
+  a.rangee::after { content: ''; position: absolute; top: -1px; left: var(--gauche); right: var(--droite); height: 3px; background: var(--rouge); scale: 0 1; transform-origin: left; transition: scale 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .numero { min-width: 0.7em; font: 700 2.75rem/1 var(--police-titre); color: var(--univers-bloodman); transition: color var(--rapide); }
+  a.rangee :global(.icone) { flex: none; box-sizing: border-box; width: 3rem; height: 3rem; padding: 0.9rem; border: 1px solid #ffffff4d; border-radius: 50%; transition: background var(--rapide), border-color var(--rapide), translate 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  a.rangee:is(:hover, :focus-visible)::after { scale: 1; }
+  a.rangee:is(:hover, :focus-visible) .numero { color: var(--blanc); }
+  a.rangee:is(:hover, :focus-visible) :global(.icone) { translate: 0.4rem 0; border-color: var(--rouge); background: var(--rouge); }
+  a.rangee:focus-visible { outline-offset: -6px; }
+
+  @media (min-width: 60rem) {
+    section { grid-template: auto repeat(3, auto) / 1fr 1fr; }
+    .cote { --droite: clamp(2.5rem, 4vw, 5rem); --gauche: max(var(--marge-page), (100vw - var(--largeur-contenu)) / 2); grid-row: 1 / 5; display: grid; grid-template-rows: subgrid; }
+    .pas { --gauche: clamp(2.5rem, 4vw, 5rem); --droite: max(var(--marge-page), (100vw - var(--largeur-contenu)) / 2); }
+    ul, ol { grid-row: 2 / 5; display: grid; grid-template-rows: subgrid; }
+    h2 { white-space: nowrap; }
+  }
+</style>

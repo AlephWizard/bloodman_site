@@ -1,0 +1,22 @@
+---
+// Les neuf caractéristiques. Les textes sont dans src/data/caracteristiques.json.
+import Icone from '../Icone.astro';
+import caracs from '../../data/caracteristiques.json';
+---
+<h3 id="les-neuf-caracteristiques"><Icone nom="chart-simple" />Les neuf caractéristiques</h3>
+<dl>
+  {caracs.map((c) => (
+    <div>
+      <dt><Icone nom={c.icone} /><span>{c.nom} <small>({c.code})</small></span></dt>
+      <dd>{c.texte}</dd>
+    </div>
+  ))}
+</dl>
+<style>
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0 2rem; margin: 1.25rem 0 0; border-bottom: 1px solid var(--filet); }
+  dl > div { padding-block: 1.25rem 1.5rem; border-top: 1px solid var(--filet); }
+  dt { display: flex; align-items: center; gap: 0.45em; white-space: nowrap; font: 700 1.125rem/1.2 var(--police-titre); text-transform: uppercase; letter-spacing: 0.02em; }
+  dt > :global(.icone) { flex: none; width: 1.1em; height: 1.1em; vertical-align: 0; fill: var(--rouge); }
+  small { font-size: 0.875em; font-weight: 500; color: var(--gris-texte); }
+  dd { margin: 0.35rem 0 0; line-height: 1.5; }
+</style>

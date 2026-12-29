@@ -1,0 +1,10 @@
+---
+// Grande image. Le site en ligne reçoit plusieurs tailles en AVIF et WebP.
+// L'aperçu local montre directement le fichier, pour un affichage immédiat.
+import { Picture } from 'astro:assets';
+const { src, alt = '', sizes = '100vw', largeurs = [900, 1600, 2400], prioritaire = false } = Astro.props;
+const chargement = prioritaire ? 'eager' : 'lazy';
+---
+{import.meta.env.DEV
+  ? <img src={src.src} width={src.width} height={src.height} alt={alt} />
+  : <Picture src={src} alt={alt} formats={['avif']} fallbackFormat="webp" widths={largeurs} sizes={sizes} loading={chargement} />}

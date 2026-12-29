@@ -1,0 +1,170 @@
+---
+// Arrivée sur le site. Les lettres du logo changent de style, puis le défilement plonge dans la lettre D.
+// Les formes viennent de src/data/lettres-logo.json. La première forme est toujours celle du vrai logo.
+import Icone from '../Icone.astro';
+import Bouton from '../Bouton.astro';
+import lettres from '../../data/lettres-logo.json';
+import textes from '../../textes/accueil.json';
+const t = textes.arrivee;
+const groupes = [lettres.slice(0, 5), lettres.slice(5)]; // BLOOD puis MAN, sur deux lignes au téléphone
+---
+<section class="arrivee sombre">
+  <div class="scene">
+  <h1 class="logo-anime">
+    <span class="invisible">Bloodman, {t.sousTitreGoogle}</span>
+    {groupes.map((groupe) => {
+      const debut = groupe[0].x;
+      const fin = groupe.at(-1).x + groupe.at(-1).largeur;
+      return (
+        <svg viewBox={`${debut} -2 ${fin - debut} 51`} style={`--part:${fin - debut}`} aria-hidden="true">
+          {groupe.map((l) => <g class="lettre">{l.formes.map((d, i) => <path d={d} class:list={{ visible: i === 0 }} />)}</g>)}
+        </svg>
+      );
+    })}
+  </h1>
+  <div class="texte">
+    <p>{t.texte}</p>
+    <div class="boutons">
+      <Bouton href="/regles/">{t.boutonRegles}</Bouton>
+      <Bouton href="/univers/" variante="contour">{t.boutonUnivers}</Bouton>
+    </div>
+    <a class="defiler" href="#suite" aria-label="Voir la suite"><Icone nom="chevron-down" /></a>
+  </div>
+  <button class="pause" type="button" aria-label="Mettre l'animation en pause" hidden>
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="icone-pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /><path class="icone-lecture" d="M3 1.5 14 8 3 14.5z" /></svg>
+  </button>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector('.arrivee');
+  const scene = section.querySelector('.scene');
+  const logo = section.querySelector('.logo-anime');
+  const texte = section.querySelector('.texte');
+  const bouton = section.querySelector('.pause');
+  const lettres = [...section.querySelectorAll('.lettre')];
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Affiche une seule forme de la lettre. La forme 0 est celle du logo.
+  const montrer = (lettre, numero) => {
+    [...lettre.children].forEach((forme, i) => forme.classList.toggle('visible', i === numero));
+  };
+
+  /* 1. Quand on ne touche à rien, les lettres changent une par une. */
+  const LOGO_FIXE = 2600;  // durée du vrai logo entre deux transformations, en millisecondes
+  const RYTHME = 110;      // une lettre change à chaque pas
+  const CHANGEMENTS = 40;  // nombre total de changements avant le retour au logo
+  const ORDRE = [3, 6, 0, 5, 2, 7, 1, 4]; // ordre dans lequel les lettres changent
+
+  let attente;
+  let pas = 0;
+  let enPause = false;
+  const avancer = () => {
+    const i = ORDRE[pas % 8];
+    // Au dernier passage, chaque lettre reprend la forme du logo
+    const retour = pas >= CHANGEMENTS;
+    montrer(lettres[i], retour ? 0 : 1 + ((Math.floor(pas / 8) + i) % (lettres[i].children.length - 1)));
+    pas += 1;
+    const fini = pas === CHANGEMENTS + 8;
+    if (fini) pas = 0;
+    attente = setTimeout(avancer, fini ? LOGO_FIXE : RYTHME);
+  };
+  const arreter = () => { clearTimeout(attente); attente = null; pas = 0; };
+
+  /* 2. Quand on défile. Le logo se reforme, puis on plonge dans la barre du D jusqu'au blanc. */
+  let cible; // point visé dans la lettre D, en pixels, et agrandissement final
+  const mesurer = () => {
+    logo.style.transform = '';
+    const forme = lettres[4].children[0];
+    const boite = forme.getBBox();
+    const dedans = (x, y) => forme.isPointInFill(new DOMPoint(x, y));
+    // On cherche la première zone pleine en partant de la gauche, au milieu de la lettre
+    const y = boite.y + boite.height / 2;
+    let debut = boite.x;
+    while (!dedans(debut, y) && debut < boite.x + boite.width) debut += 0.25;
+    let fin = debut;
+    while (dedans(fin, y)) fin += 0.25;
+    const matrice = forme.getScreenCTM();
+    const point = new DOMPoint((debut + fin) / 2, y).matrixTransform(matrice);
+    const cadre = logo.getBoundingClientRect();
+    const ecran = scene.getBoundingClientRect();
+    cible = {
+      dx: ecran.left + ecran.width / 2 - point.x,
+      dy: ecran.top + ecran.height / 2 - point.y,
+      taille: 1.4 * Math.max(ecran.width / ((fin - debut) * matrice.a), ecran.height / (boite.height * 0.8 * matrice.a)),
+    };
+    logo.style.transformOrigin = `${point.x - cadre.left}px ${point.y - cadre.top}px`;
+  };
+
+  const borner = (n) => Math.min(1, Math.max(0, n));
+  const defiler = () => {
+    const p = borner(scrollY / (section.offsetHeight - innerHeight)); // 0 en haut, 1 à la fin de la scène
+    const zoom = borner((p - 0.12) / 0.7);
+    if (p > 0.01) {
+      arreter();
+      lettres.forEach((l, i) => { if (p > 0.02 + ORDRE.indexOf(i) * 0.012) montrer(l, 0); });
+    } else if (!attente && !enPause) attente = setTimeout(avancer, 900);
+    texte.style.opacity = bouton.style.opacity = 1 - borner(p / 0.15);
+    texte.style.visibility = bouton.style.visibility = p > 0.15 ? 'hidden' : '';
+    logo.style.transform = zoom ? `translate(${cible.dx * zoom}px, ${cible.dy * zoom}px) scale(${cible.taille ** (zoom * zoom)})` : '';
+    scene.classList.toggle('blanche', zoom === 1);
+  };
+
+  // Rien ne bouge pour les visiteurs qui ont réduit les mouvements
+  if (!calme) {
+    let prevu = false;
+    const planifier = () => {
+      if (prevu) return;
+      prevu = true;
+      requestAnimationFrame(() => { prevu = false; defiler(); });
+    };
+    mesurer();
+    defiler();
+    addEventListener('scroll', planifier, { passive: true });
+    addEventListener('resize', () => { mesurer(); planifier(); });
+    bouton.hidden = false;
+    bouton.addEventListener('click', () => {
+      enPause = !enPause;
+      bouton.classList.toggle('en-pause', enPause);
+      bouton.setAttribute('aria-label', enPause ? "Relancer l'animation" : "Mettre l'animation en pause");
+      arreter();
+      if (enPause) lettres.forEach((l) => montrer(l, 0));
+      else avancer();
+    });
+  }
+</script>
+
+<style>
+  .arrivee { background: var(--noir); }
+  .scene.blanche { background: var(--blanc); }
+  .blanche .logo-anime { visibility: hidden; }
+  .scene { position: relative; display: grid; grid-template-rows: 7fr auto 10fr; gap: 1.5rem; min-height: 100svh; padding: 1rem var(--marge-page); background: var(--noir); color: var(--blanc); }
+  /* Trois rangées. Le logo est un peu au-dessus du centre, le texte est tout en bas. */
+  .logo-anime { grid-row: 2; position: relative; display: flex; justify-content: center; gap: 1.2%; width: 100%; max-width: 100rem; margin-inline: auto; line-height: 0; }
+  .logo-anime svg { flex: var(--part) 1 0; min-width: 0; height: auto; overflow: visible; fill: currentColor; }
+  .lettre path:not(.visible) { visibility: hidden; }
+  .texte { grid-row: 3; align-self: end; display: grid; justify-items: center; text-align: center; }
+  p { max-width: 40rem; margin-block: 0 1.5rem; font-size: var(--taille-intro); line-height: 1.45; color: var(--gris-clair); }
+  .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .defiler { display: grid; place-items: center; width: 3rem; height: 3rem; margin-top: 0.75rem; font-size: 1.25rem; animation-name: descendre; animation-duration: 1.8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  @keyframes descendre { 0%, 100% { translate: 0 -0.25rem; opacity: 0.6; } 50% { translate: 0 0.35rem; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .defiler { animation-name: none; } }
+  /* La scène reste à l'écran pendant que l'on défile, puis la section blanche monte par-dessus */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .arrivee { height: 200svh; }
+    .scene { position: sticky; top: 0; height: 100svh; overflow: clip; }
+    :global(#suite) { position: relative; z-index: 1; margin-top: -22svh; }
+  }
+  .pause { position: absolute; right: calc(var(--marge-page) - 0.9rem); bottom: 1rem; padding: 0.9rem; background: none; border: 0; color: var(--gris-clair); cursor: pointer; }
+  .pause:hover { color: var(--blanc); }
+  .pause svg { fill: currentColor; }
+  .pause:not(.en-pause) .icone-lecture, .en-pause .icone-pause { display: none; }
+
+  @media (max-width: 40rem) {
+    .logo-anime { flex-direction: column; align-items: center; gap: 0.75rem; }
+    .logo-anime svg { flex: none; width: 100%; }
+    .logo-anime svg + svg { width: 66%; }
+    .boutons { flex-direction: column; justify-self: stretch; gap: 0.6rem; text-align: center; }
+    p { margin-bottom: 1.25rem; font-size: 1.0625rem; }
+  }
+</style>

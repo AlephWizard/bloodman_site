@@ -1,0 +1,32 @@
+---
+import Icone from '../Icone.astro';
+import { enrichir } from '../../outils/icones.js';
+// Liste d'aptitudes, avec un filtre pour celles qui sont améliorables
+const { texte } = Astro.props;
+const adresse = (nom) => nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace('œ', 'oe').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const aptitudes = texte.split(/^### /m).slice(1).map((bloc) => {
+  const [titre, ...reste] = bloc.split('\n');
+  const nom = titre.replace('(améliorable)', '').trim();
+  return { nom, id: `aptitude-${adresse(nom)}`, ameliorable: titre.includes('(améliorable)'), effet: enrichir(reste.join(' ').trim(), {}) };
+});
+---
+<div class="aptitudes">
+  <label><input type="checkbox" class="filtre" /> <span>Afficher seulement les aptitudes améliorables <span class="fleche"><Icone nom="up-long" /></span></span></label>
+  {aptitudes.map((a) => (
+    <div class:list={['aptitude', { ameliorable: a.ameliorable }]}>
+      <h3 id={a.id}>{a.nom}{a.ameliorable && <span class="fleche" role="img" aria-label="Améliorable" title="Améliorable"><Icone nom="up-long" /></span>}</h3>
+      <p set:html={a.effet} />
+    </div>
+  ))}
+</div>
+<style>
+  label { display: flex; align-items: center; gap: 0.6rem; width: max-content; max-width: 100%; margin-bottom: 1rem; cursor: pointer; }
+  input { flex: none; width: 1.125rem; height: 1.125rem; accent-color: var(--rouge); }
+  .aptitude { padding-block: 0.8rem; border-top: 1px solid var(--filet); }
+  .aptitudes:has(.filtre:checked) .aptitude:not(.ameliorable) { display: none; }
+  .aptitude h3 { margin: 0; font-size: 1.0625rem; line-height: 1.5; }
+  .fleche { margin-left: 0.35em; color: var(--rouge); font-size: 0.9em; }
+  .fleche :global(.icone) { width: 0.7em; margin: 0; }
+  .aptitude p { margin: 0.25rem 0 0; }
+  @media (min-width: 48rem) { .aptitude { display: grid; grid-template-columns: 13rem 1fr; gap: 1.5rem; } .aptitude p { margin: 0; } }
+</style>

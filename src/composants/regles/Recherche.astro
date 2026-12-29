@@ -1,0 +1,58 @@
+---
+// Recherche simple. Elle lit le texte déjà présent dans la page, sans fichier supplémentaire.
+---
+<search class="recherche">
+  <label for="recherche">Rechercher dans les règles</label>
+  <input id="recherche" type="search" autocomplete="off" />
+  <ul id="resultats" aria-live="polite"></ul>
+</search>
+
+<script>
+  const champ = document.querySelector('#recherche');
+  const resultats = document.querySelector('#resultats');
+
+  // Ignore les majuscules et les accents
+  const simplifier = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').toLowerCase();
+
+  // Découpe la page en morceaux, un par titre
+  const morceaux = [];
+  document.querySelectorAll('.regles h2, .regles h3, .regles .corps > *, .regles .aptitude p').forEach((e) => {
+    if (e.matches('h2, h3')) morceaux.push({ id: e.id, titre: e.textContent.trim(), texte: '' });
+    else if (!e.matches('.aptitudes')) morceaux.at(-1).texte += ` ${e.textContent}`;
+  });
+  morceaux.forEach((m) => { m.titreSimple = simplifier(m.titre); m.texteSimple = simplifier(m.texte); });
+
+  champ.addEventListener('input', () => {
+    const mot = simplifier(champ.value.trim());
+    resultats.replaceChildren();
+    if (mot.length < 2) return;
+    // Les titres qui contiennent le mot passent en premier
+    const trouves = [
+      ...morceaux.filter((m) => m.titreSimple.includes(mot)),
+      ...morceaux.filter((m) => !m.titreSimple.includes(mot) && m.texteSimple.includes(mot)),
+    ].slice(0, 8);
+    trouves.forEach((m) => {
+      const lien = document.createElement('a');
+      lien.href = `#${m.id}`;
+      lien.textContent = m.titre;
+      const ligne = document.createElement('li');
+      ligne.append(lien);
+      resultats.append(ligne);
+    });
+    if (!trouves.length) resultats.append(Object.assign(document.createElement('li'), { textContent: 'Aucun résultat' }));
+  });
+
+  // Un clic sur un résultat, ou la touche Échap, vide la recherche
+  const vider = () => { champ.value = ''; resultats.replaceChildren(); };
+  resultats.addEventListener('click', (e) => { if (e.target.closest('a')) vider(); });
+  champ.addEventListener('keydown', (e) => { if (e.key === 'Escape') vider(); });
+</script>
+
+<style>
+  .recherche { display: block; position: relative; max-width: 30rem; margin-top: 2rem; }
+  label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+  input { width: 100%; padding: 0.7rem 0.9rem; border: 2px solid var(--encre); border-radius: 0; background: var(--blanc); color: inherit; font: inherit; }
+  ul { position: absolute; z-index: 5; inset: 100% 0 auto; background: var(--blanc); box-shadow: 0 1rem 2.5rem #00000033; }
+  ul :global(a), ul :global(li:not(:has(a))) { display: block; padding: 0.6rem 0.9rem; text-decoration: none; }
+  ul :global(a:hover), ul :global(a:focus) { background: var(--encre); color: var(--blanc); }
+</style>

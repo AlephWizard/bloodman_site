@@ -1,65 +1,75 @@
-/* Valeurs provisoires, à remplacer par celles de la maquette Figma. */
-:root {
-  --couleur-fond: #111;
-  --couleur-texte: #f2f2f2;
-  --couleur-texte-discret: #b3b3b3;
-  --police: system-ui, sans-serif;
-  --espace: 1.5rem;
-}
+@import './variables.css';
 
-* {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hauteur-menu) + 2rem); }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  background: var(--couleur-fond);
-  color: var(--couleur-texte);
-  font-family: var(--police);
-  line-height: 1.5;
-  text-align: center;
+  background: var(--blanc);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+  line-height: 1.6;
 }
 
-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: var(--espace);
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3 { font-family: var(--police-titre); font-weight: 700; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: var(--taille-titre-2); letter-spacing: -0.015em; }
+h3 { font-size: var(--taille-titre-3); line-height: 1.15; }
+p, li, dd { text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
+.sombre :focus-visible { outline-color: var(--blanc); }
+
+/* Largeur commune à toutes les sections */
+.contenu { width: 100%; max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page)); margin-inline: auto; padding-inline: var(--marge-page); }
+.section { padding-block: var(--espace-section); }
+
+.lien-evitement { position: fixed; top: 0; left: 0; z-index: 100; padding: 0.75rem 1.25rem; background: var(--blanc); color: var(--encre); transform: translateY(-110%); }
+.lien-evitement:focus { transform: none; }
+
+/* Apparition douce au défilement, si le navigateur sait le faire et si le visiteur l'accepte */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Propriétés séparées exprès. La forme courte "animation" casse à la compression du CSS. */
+    .apparition { animation-name: apparaitre; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 5% entry 60%; }
+  }
+}
+@keyframes apparaitre { from { opacity: 0; translate: 0 2rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
-h1 {
-  margin: 0;
-}
+/* Boutons. Aplats simples, coins arrondis, la couleur change au survol. */
+.bouton { --face: var(--encre); --texte: var(--blanc); display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 2.875rem; padding: 0.6rem 1.35rem; border: 2px solid var(--face); border-radius: 0.5rem; background: var(--face); color: var(--texte); font: 500 1.0625rem/1.25 var(--police-titre); text-align: center; text-decoration: none; cursor: pointer; transition: background var(--rapide), color var(--rapide), border-color var(--rapide); }
+.bouton:hover { --face: var(--rouge); }
+.bouton:disabled { cursor: progress; opacity: 0.75; }
+.bouton[hidden] { display: none; }
+.bouton.contour { background: transparent; color: var(--face); }
+.bouton.contour:hover { --face: var(--encre); background: var(--encre); color: var(--blanc); }
+.sombre .bouton { --face: var(--blanc); --texte: var(--encre); }
+.sombre .bouton:hover { --face: #d9d9d4; }
+.sombre .bouton.contour { color: var(--blanc); }
+.sombre .bouton.contour:hover { --face: var(--blanc); background: var(--blanc); color: var(--encre); }
+.bouton.discord, .sombre .bouton.discord { --face: #5865f2; --texte: #fff; }
+.bouton.discord:hover, .sombre .bouton.discord:hover { --face: #4752c4; }
 
-.logo {
-  display: block;
-  width: min(100%, 35rem);
-  height: auto;
-  margin: 0 auto;
-}
+/* Icônes et dés. Ils prennent la taille et la couleur du texte voisin. */
+.icone { display: inline-block; flex: none; width: 1.2em; height: 1em; fill: currentColor; vertical-align: -0.125em; }
+.de { white-space: nowrap; }
+.de svg { display: inline-block; width: 1.15em; height: 1.15em; margin-right: 0.2em; vertical-align: -0.2em; fill: none; stroke: var(--rouge); stroke-width: 1.6; stroke-linejoin: round; }
 
-/* Le fichier du logo est noir, on l'affiche en clair sur le fond sombre. */
-.logo path {
-  fill: var(--couleur-texte);
-}
+  .de .double { width: 2.1em; }
 
-main p {
-  margin: 1rem 0 0;
-  font-size: 1.25rem;
-}
+/* Texte lu par Google et les lecteurs d'écran, mais invisible */
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-footer {
-  padding: var(--espace);
-  color: var(--couleur-texte-discret);
-  font-size: 0.875rem;
-}
-
-footer p {
-  max-width: 45rem;
-  margin: 0 auto;
-}
+/* Veuves et orphelines à l'impression et dans les colonnes */
+p, li { orphans: 3; widows: 3; }
+h2, h3, h4 { break-after: avoid; }

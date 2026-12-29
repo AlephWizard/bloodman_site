@@ -1,0 +1,54 @@
+/* Tous les réglages visuels du site. Change une valeur ici, elle change partout. */
+
+@font-face { font-family: 'Jost'; font-weight: 500; font-display: swap; src: url('../polices/Jost-500.woff2') format('woff2'); }
+@font-face { font-family: 'Jost'; font-weight: 700; font-display: swap; src: url('../polices/Jost-700.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 400; font-display: swap; src: url('../polices/SourceSans3-400.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 400; font-style: italic; font-display: swap; src: url('../polices/SourceSans3-400-italique.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 600; font-display: swap; src: url('../polices/SourceSans3-600.woff2') format('woff2'); }
+
+:root {
+  /* Couleurs de base */
+  --noir: #000;
+  --encre: #1d1d1b;          /* le noir du logo, pour les textes et le pied de page */
+  --blanc: #fff;
+  --gris-texte: #55554f;     /* textes secondaires sur fond clair */
+  --gris-clair: #c9c9c4;     /* textes secondaires sur fond noir */
+  --filet: #d8d8d3;          /* traits fins sur fond clair */
+  --rouge: #b3202a;          /* le rouge du manuel de base */
+
+  /* Une couleur par univers */
+  --univers-bloodman: #e5484f;
+  --univers-ghostline: #ff4fc3;
+  --univers-ragnarok: #e0a45c;
+  --univers-terre-mutante: #b9cf5e;
+
+  /* Fond de chaque univers */
+  --fond-bloodman: #000;
+  --fond-ghostline: #150818;
+  --fond-ragnarok: #071021;
+  --fond-terre-mutante: #12160b;
+
+  /* Typographies */
+  --police-titre: 'Jost', 'Century Gothic', sans-serif;
+  --police-texte: 'Source Sans 3', 'Segoe UI', sans-serif;
+
+  /* Tailles de texte. Elles grandissent avec l'écran, entre un minimum et un maximum. */
+  --taille-texte: 1.0625rem;
+  --taille-petit: 0.9375rem;
+  --taille-intro: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --taille-titre-3: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4375rem);
+  --taille-titre-2: clamp(1.625rem, 1.35rem + 1.2vw, 2.5rem);
+  --taille-titre-1: clamp(2rem, 1.6rem + 1.7vw, 3.25rem);
+  --taille-univers: clamp(2.5rem, 1.6rem + 4vw, 5.5rem);
+
+  /* Espacements */
+  --marge-page: clamp(1.25rem, 5vw, 5rem);        /* bord gauche et droit */
+  --espace-section: clamp(4rem, 8vw, 7rem);     /* haut et bas des sections */
+  --largeur-contenu: 80rem;
+  --hauteur-menu: 4.5rem;
+  --largeur-lecture: 50rem;    /* largeur du texte des règles */
+
+  /* Mouvements */
+  --rapide: 200ms ease;
+  --lent: 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}

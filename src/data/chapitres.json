@@ -1,0 +1,20 @@
+[
+  { "adresse": "caracteristiques", "titre": "Caractéristiques", "icone": "chart-simple", "groupe": "personnage" },
+  { "adresse": "archetype", "titre": "Archétype", "icone": "masks-theater", "groupe": "personnage" },
+  { "adresse": "vice", "titre": "Vice", "icone": "skull", "groupe": "personnage" },
+  { "adresse": "puissance", "titre": "Puissance", "icone": "bolt", "groupe": "personnage" },
+  { "adresse": "points-de-vie", "titre": "Points de vie", "icone": "heart-pulse", "groupe": "personnage" },
+  { "adresse": "reussir-un-jet", "titre": "Comment réussir un jet ?", "icone": "d100", "groupe": "des" },
+  { "adresse": "jets-de-des", "titre": "Les jets de dés", "icone": "dice", "groupe": "des" },
+  { "adresse": "critique", "titre": "Critique", "icone": "star", "groupe": "des" },
+  { "adresse": "action-simple", "titre": "Action simple", "icone": "hand-pointer", "groupe": "des" },
+  { "adresse": "action-complexe", "titre": "Action complexe", "icone": "gears", "groupe": "des" },
+  { "adresse": "actions-specifiques", "titre": "Actions spécifiques", "icone": "hourglass-half", "groupe": "des" },
+  { "adresse": "combats", "titre": "Combats", "icone": "epees", "groupe": "action" },
+  { "adresse": "etats", "titre": "Les états", "icone": "droplet", "groupe": "action" },
+  { "adresse": "distances", "titre": "Distances", "icone": "ruler-horizontal", "groupe": "action" },
+  { "adresse": "course-poursuite", "titre": "Course-poursuite", "icone": "car-side", "groupe": "action" },
+  { "adresse": "experience", "titre": "Expérience", "icone": "arrow-trend-up", "groupe": "progression" },
+  { "adresse": "aptitudes-de-combat", "titre": "Aptitudes de combat", "icone": "shield-halved", "groupe": "progression" },
+  { "adresse": "aptitudes-utilitaires", "titre": "Aptitudes utilitaires", "icone": "toolbox", "groupe": "progression" }
+]

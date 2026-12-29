@@ -1,0 +1,6 @@
+---
+// Affiche une icône de src/icones. Exemple : <Icone nom="heart-pulse" />
+// Elles viennent de Font Awesome Free (licence CC BY 4.0, citée dans les mentions légales).
+import { icone } from '../outils/icones.js';
+---
+<Fragment set:html={icone(Astro.props.nom)} />

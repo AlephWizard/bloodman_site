@@ -1,0 +1,37 @@
+---
+import textes from '../textes/commun.json';
+import liens from '../data/liens.json';
+import Icone from './Icone.astro';
+import Logo from '../assets/bloodman.svg';
+const navigation = [
+  ['Règles', '/regles/'], ['Table virtuelle', '/table-virtuelle/'], ['Univers', '/univers/'], ['Fiche de personnage', '/fiche-de-personnage/'],
+  ['Discord', liens.discord], ['Contact', liens.contact], ['Vous êtes éditeur ?', '/univers/#editeur'], ['Mentions légales', '/mentions-legales/'],
+];
+---
+<footer class="sombre">
+  <div class="contenu">
+    <div class="haut">
+      <div>
+        <Logo class="logo" role="img" aria-label="Bloodman" />
+        <p>{textes.signature}</p>
+        <p class="droits">{textes.droits} {textes.licence}</p>
+      </div>
+      <ul>
+        {navigation.map(([nom, lien]) => <li><a href={lien}>{nom === 'Discord' && <Icone nom="discord" />}{nom}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { padding-block: 4rem; background: var(--encre); color: var(--blanc); }
+  .haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3rem; }
+  .logo { width: 14rem; height: auto; margin-bottom: 1rem; }
+  .logo :global(path) { fill: currentColor; }
+  ul { columns: 2; column-gap: 3.5rem; }
+  li { break-inside: avoid; }
+  a :global(.icone) { margin-right: 0.5em; }
+  a { display: inline-block; padding-block: 0.35rem; text-underline-offset: 0.25em; }
+  a:not(:hover) { text-decoration: none; }
+  .droits { max-width: 36rem; margin-top: 1.25rem; color: var(--gris-clair); font-size: var(--taille-petit); }
+</style>

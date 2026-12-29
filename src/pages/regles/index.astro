@@ -1,0 +1,119 @@
+---
+// Toutes les règles sur une page. Les textes sont dans src/content/regles, un fichier par section.
+import { getEntry } from 'astro:content';
+import Base from '../../mises-en-page/Base.astro';
+import Bouton from '../../composants/Bouton.astro';
+import SommaireLateral from '../../composants/regles/SommaireLateral.astro';
+import Recherche from '../../composants/regles/Recherche.astro';
+import Aptitudes from '../../composants/regles/Aptitudes.astro';
+import Caracteristiques from '../../composants/regles/Caracteristiques.astro';
+import Icone from '../../composants/Icone.astro';
+import { enrichir } from '../../outils/icones.js';
+import iconesTitres from '../../data/icones-titres.json';
+import chapitres from '../../data/chapitres.json';
+import liens from '../../data/liens.json';
+import textes from '../../textes/regles.json';
+
+const sections = await Promise.all(
+  [{ adresse: 'introduction', titre: 'Introduction', icone: 'book-open' }, ...chapitres].map(async (c) => {
+    const fichier = await getEntry('regles', c.adresse);
+    const aptitudes = c.adresse.startsWith('aptitudes-');
+    const titres = fichier.rendered.metadata.headings.filter((h) => h.depth === 3);
+    if (c.adresse === 'caracteristiques') titres.unshift({ slug: 'les-neuf-caracteristiques', text: 'Les neuf caractéristiques' });
+    return { ...c, aptitudes, html: enrichir(fichier.rendered.html, iconesTitres), texte: fichier.body, sousTitres: aptitudes ? [] : titres };
+  }),
+);
+// Titre, langue et licence de la page pour Google
+const donnees = { '@context': 'https://schema.org', '@type': 'WebPage', name: textes.titre, inLanguage: 'fr', license: textes.licence.adresse, url: new URL('/regles/', Astro.site) };
+---
+<Base titre={textes.titreGoogle} description={textes.description} donnees={donnees}>
+  <div class="contenu page">
+    <aside><SommaireLateral sections={sections} /></aside>
+    <article class="regles">
+      <header>
+        <h1>{textes.titre}</h1>
+        <p>{textes.texte}</p>
+        <Recherche />
+        <div class="licence">
+          <h2><Icone nom="copy" />{textes.licence.titre}</h2>
+          <p>{textes.licence.avant} <a href={textes.licence.adresse} rel="license">{textes.licence.nom}</a>. {textes.licence.apres} {textes.licence.demande} à <a href={liens.contact}>{liens.contact.replace('mailto:', '')}</a>. {textes.licence.limite}</p>
+        </div>
+      </header>
+      {sections.map(({ adresse, titre, icone, html, aptitudes, texte }) => (
+        <section>
+          <h2 id={adresse}><Icone nom={icone} />{titre}</h2>
+          <div class="corps">
+            {adresse === 'caracteristiques' && <Caracteristiques />}
+            {aptitudes ? <Aptitudes texte={texte} /> : <Fragment set:html={html} />}
+          </div>
+        </section>
+      ))}
+      <p class="manuel">{textes.manuel} <Bouton href={liens.amazon.bloodman}>{textes.boutonManuel}</Bouton></p>
+    </article>
+  </div>
+  <a class="haut" href="#contenu" aria-label="Retour en haut"><svg viewBox="0 0 12 8" width="16" height="11" aria-hidden="true"><path d="M1 6.5 6 1.5 11 6.5" fill="none" stroke="currentColor" stroke-width="2" /></svg></a>
+</Base>
+
+<script>
+  // Ajoute un lien # à côté de chaque titre, pour partager une règle précise
+  document.querySelectorAll('.regles h2[id], .regles h3[id]').forEach((titre) => {
+    const lien = document.createElement('a');
+    lien.href = `#${titre.id}`;
+    lien.className = 'ancre';
+    lien.setAttribute('aria-label', `Lien vers ${titre.textContent}`);
+    titre.append(lien);
+  });
+</script>
+
+<style>
+  .page { display: grid; gap: 0 5rem; padding-top: var(--hauteur-menu); padding-bottom: var(--espace-section); }
+  .regles { min-width: 0; max-width: var(--largeur-lecture); }
+  header { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  h1 { font-size: var(--taille-titre-2); letter-spacing: -0.015em; }
+  .regles .licence { margin-top: 1.75rem; padding: 1.1rem 1.35rem 1.25rem; border: 1px solid var(--filet); border-radius: 0.65rem; }
+  .regles .licence h2 { margin: 0; padding: 0; border: 0; font-size: 1.125rem; }
+  .regles .licence p { margin-top: 0.4rem; font-size: 1rem; }
+  .licence a { color: var(--rouge); }
+  header p { margin-top: 1.25rem; font-size: var(--taille-intro); line-height: 1.5; }
+  @media (min-width: 60rem) { .page { grid-template-columns: 16rem 1fr; } }
+  @media (max-width: 59.99rem) { aside { order: 0; } }
+
+  /* Grands titres soulignés, sous-titres en couleur, comme un document de référence */
+  .regles :global(h2) { margin-top: 4rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--encre); font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); }
+  .regles :global(h2 > .icone) { margin-right: 0.5em; font-size: 0.85em; vertical-align: -0.06em; }
+  .regles :global(h3) { margin-top: 2.25rem; font-size: 1.25rem; color: var(--rouge); }
+  .regles :global(h3 > .icone) { margin-right: 0.45em; }
+  .regles :global(h4) { margin: 1.75rem 0 0; font: 700 1.0625rem/1.3 var(--police-titre); }
+  .corps { padding-top: 1.25rem; }
+  .corps > :global(h3:first-child) { margin-top: 0.75rem; }
+  .corps > :global(p), .corps > :global(ul) { margin-top: 0.9rem; }
+  .corps > :global(h3 + p), .corps > :global(h4 + p) { margin-top: 0.5rem; }
+  .corps :global(strong) { font-weight: 600; }
+  .corps :global(ul) { padding-left: 1.3rem; list-style: disc; }
+  .corps :global(a:not(.ancre)) { color: var(--rouge); text-underline-offset: 0.2em; }
+
+  /* Terme en gras, explication dessous */
+  .corps > :global(p.definition) { margin-top: 1rem; padding-left: 1rem; border-left: 2px solid var(--filet); }
+  .corps :global(.definition strong:first-child) { display: block; font: 700 1.0625rem/1.4 var(--police-titre); }
+
+  /* Encadrés, pour les points à retenir */
+  .corps :global(blockquote) { margin: 1.75rem 0; padding: 1.25rem 1.5rem; border-left: 4px solid var(--rouge); background: #f4f4f2; }
+  .corps :global(blockquote p + p) { margin-top: 0.5rem; }
+
+  /* Tableaux */
+  .corps :global(table) { width: 100%; margin: 1.5rem 0; border-collapse: collapse; line-height: 1.4; }
+  .corps :global(th) { padding: 0.6rem 0.9rem; background: var(--encre); color: var(--blanc); font: 700 1rem var(--police-titre); text-align: left; }
+  .corps :global(td) { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--filet); vertical-align: top; }
+  .corps :global(td:first-child) { font-weight: 600; }
+  .corps :global(tbody tr:nth-child(even)) { background: #f7f7f5; }
+  @media (max-width: 40rem) { .corps :global(table) { font-size: 0.9375rem; } .corps :global(th), .corps :global(td) { padding-inline: 0.5rem; } }
+
+  /* Lien de partage au survol d'un titre */
+  .regles :global(.ancre) { margin-left: 0.4em; color: var(--gris-texte); font-weight: 500; text-decoration: none; opacity: 0; }
+  .regles :global(.ancre::before) { content: '#'; }
+  .regles :global(:is(h2, h3):hover .ancre), .regles :global(.ancre:focus) { opacity: 1; }
+
+  .manuel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 5rem; padding-top: 2rem; border-top: 2px solid var(--encre); font-weight: 600; }
+  .haut { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 10; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 0.65rem; background: var(--encre); color: var(--blanc); }
+  .haut:hover { background: var(--rouge); }
+</style>

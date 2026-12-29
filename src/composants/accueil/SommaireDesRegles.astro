@@ -1,0 +1,42 @@
+---
+// Les chapitres des règles, rangés en quatre groupes.
+// Au survol, la ligne se remplit et l'icône du chapitre arrive en roulant comme un dé.
+import Icone from '../Icone.astro';
+import textes from '../../textes/accueil.json';
+import chapitres from '../../data/chapitres.json';
+const t = textes.sommaire;
+---
+<section class="section">
+  <div class="contenu">
+    <h2>{t.titre}</h2>
+    <p class="intro">{t.texte}</p>
+    <div class="groupes">
+      {t.groupes.map((g) => (
+        <div>
+          <h3>{g.titre}</h3>
+          <ul>
+            {chapitres.filter((c) => c.groupe === g.id).map((c) => (
+              <li><a href={`/regles/#${c.adresse}`}><span>{c.titre}</span><Icone nom={c.icone} /></a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  section { padding-block: clamp(7rem, 14vw, 13rem); }
+  .intro { margin-top: 1rem; font-size: var(--taille-intro); }
+  .groupes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem clamp(3rem, 8vw, 8rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  /* Deux groupes par ligne, pour laisser respirer la liste */
+  @media (min-width: 48rem) { .groupes { grid-template-columns: 1fr 1fr; row-gap: 5rem; } }
+  h3 { padding-bottom: 1rem; border-bottom: 2px solid var(--encre); font-size: clamp(1.3125rem, 1.1rem + 0.8vw, 1.75rem); }
+  a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; font-size: 1.1875rem; border-bottom: 1px solid var(--filet); text-decoration: none; line-height: 1.35; overflow: hidden; background: linear-gradient(var(--encre), var(--encre)) no-repeat 0 100% / 100% 0; transition: background-size 280ms ease, color 200ms ease, padding 280ms ease; }
+  a :global(.icone) { color: var(--rouge); transition: rotate 450ms cubic-bezier(0.2, 0.7, 0.2, 1), translate 450ms cubic-bezier(0.2, 0.7, 0.2, 1), color 200ms; }
+  a:hover, a:focus-visible { background-size: 100% 100%; color: var(--blanc); padding-inline: 1.1rem; }
+  a:hover :global(.icone), a:focus-visible :global(.icone) { color: var(--blanc); }
+  /* Avec une souris, l'icône attend hors de la ligne */
+  @media (hover: hover) {
+    a:not(:hover, :focus-visible) :global(.icone) { translate: 3rem 0; rotate: 1turn; }
+  }
+</style>

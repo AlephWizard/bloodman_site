@@ -1,0 +1,77 @@
+---
+// Jouer en ligne. Les textes sont dans src/textes/table-virtuelle.json.
+import Base from '../../mises-en-page/Base.astro';
+import Bouton from '../../composants/Bouton.astro';
+import Icone from '../../composants/Icone.astro';
+import liens from '../../data/liens.json';
+import t from '../../textes/table-virtuelle.json';
+---
+<Base titre={t.titreGoogle} description={t.description}>
+  <div class="contenu page">
+    <header>
+      <h1>{t.titre}</h1>
+      <p>{t.texte}</p>
+    </header>
+    <section>
+      <h2><Icone nom="foundry-vtt" />{t.foundry.titre}</h2>
+      <div>
+        <p>{t.foundry.texte}</p>
+        <ol>{t.foundry.etapes.map((e) => <li>{e}</li>)}</ol>
+        <label for="manifeste">{t.foundry.adresse}</label>
+        <div class="copie">
+          <input id="manifeste" readonly value={liens.foundryManifeste} />
+          <button class="bouton" type="button" data-copie={t.foundry.copie}><Icone nom="copy" /><span aria-live="polite">{t.foundry.copier}</span></button>
+        </div>
+        <div class="liens">
+          <Bouton href={liens.foundry} variante="contour">{t.foundry.depot}</Bouton>
+          <a href={liens.foundryAide}>{t.foundry.aide}</a>
+          <a href={liens.github}>{t.foundry.modules}</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2><Icone nom="lets-role" />{t.letsRole.titre}</h2>
+      <div>
+        <p>{t.letsRole.texte}</p>
+        <div class="liens"><Bouton href={liens.letsRole} variante="contour">{t.letsRole.bouton}</Bouton></div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Copie l'adresse du manifeste. Si le navigateur refuse, elle est sélectionnée pour Ctrl+C.
+  const bouton = document.querySelector('.copie .bouton');
+  const champ = document.querySelector('#manifeste');
+  const texte = bouton.querySelector('span');
+  const depart = texte.textContent;
+  bouton.addEventListener('click', async () => {
+    champ.select();
+    try {
+      await navigator.clipboard.writeText(champ.value);
+      texte.textContent = bouton.dataset.copie;
+      setTimeout(() => { texte.textContent = depart; }, 2000);
+    } catch {}
+  });
+</script>
+
+<style>
+  .page { padding-block: calc(var(--hauteur-menu) + clamp(2.5rem, 5vw, 4rem)) var(--espace-section); }
+  h1 { font-size: var(--taille-titre-2); }
+  header p { max-width: 38rem; margin-top: 1rem; font-size: var(--taille-intro); line-height: 1.5; }
+  section { display: grid; gap: 1.25rem 3rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 2px solid var(--encre); }
+  section > div { min-width: 0; max-width: 42rem; }
+  h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); }
+  h2 { display: flex; align-items: center; align-self: start; gap: 0.45em; }
+  h2 :global(.icone) { flex: none; width: 1.2em; height: 1.2em; vertical-align: 0; }
+  ol { margin-block: 1.25rem 1.75rem; padding-left: 1.4rem; list-style: decimal; }
+  li + li { margin-top: 0.5rem; }
+  li::marker { color: var(--rouge); font-weight: 700; }
+  label { font: 700 1rem var(--police-titre); }
+  .copie { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.4rem; }
+  input { flex: 1 1 16rem; min-width: 0; padding: 0.6rem 0.9rem; border: 1px solid #77776f; border-radius: 0.65rem; background: #f4f4f2; color: var(--encre); font: 400 1rem var(--police-texte); text-overflow: ellipsis; }
+  .copie .bouton { min-width: 8rem; }
+  .liens { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+  .liens a:not(.bouton) { text-underline-offset: 0.25em; }
+  @media (min-width: 60rem) { section { grid-template-columns: 5fr 9fr; } }
+</style>

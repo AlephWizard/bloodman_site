@@ -1,0 +1,129 @@
+---
+// Cinq bandes côte à côte sur ordinateur, empilées sur téléphone.
+// Chaque univers est un <details>, le navigateur gère donc lui-même l'ouverture d'un seul à la fois.
+import { getCollection, render } from 'astro:content';
+import Base from '../../mises-en-page/Base.astro';
+import Icone from '../../composants/Icone.astro';
+import Bouton from '../../composants/Bouton.astro';
+import Illustration from '../../composants/Illustration.astro';
+import liens from '../../data/liens.json';
+import textes from '../../textes/univers.json';
+
+const livres = await Promise.all(
+  (await getCollection('univers'))
+    .sort((a, b) => a.data.ordre - b.data.ordre)
+    .map(async (livre) => ({ id: livre.id, ...livre.data, Content: (await render(livre)).Content })),
+);
+// Liste des livres pour Google
+const donnees = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: textes.titre,
+  itemListElement: livres.map((l, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: { '@type': 'Book', name: l.id === 'bloodman' ? l.nom : `Bloodman ${l.nom}`, description: l.accroche, inLanguage: 'fr', genre: 'Jeu de rôle', url: new URL(`/univers/#${l.id}`, Astro.site), sameAs: liens.amazon[l.id] },
+  })),
+};
+---
+<Base titre={textes.titreGoogle} description={textes.description} donnees={donnees} surFondSombre>
+  <div class="bandes sombre">
+    <header>
+      <h1>{textes.titre}</h1>
+      <p>{textes.texte}</p>
+      <div id="editeur">
+        <p><strong>{textes.editeur.titre}</strong> {textes.editeur.texte}</p>
+        <Bouton href={liens.contact} icone="envelope" variante="contour">{textes.editeur.bouton}</Bouton>
+      </div>
+    </header>
+    {livres.map(({ id, nom, accroche, image, cadrage, Content }) => (
+      <details name="univers" id={id} style={`--couleur:var(--univers-${id});--fond:var(--fond-${id});--cadrage:${cadrage}`}>
+        <summary>
+          <Illustration src={image} sizes="(max-width: 60rem) 100vw, 180vh" prioritaire />
+          <h2>{nom}</h2>
+          <span class="plus" aria-hidden="true"><Icone nom="plus" /></span>
+        </summary>
+        <div class="texte">
+          <p class="accroche">{accroche}</p>
+          <Content />
+          <Bouton href={liens.amazon[id]}>{textes.bouton}</Bouton>
+        </div>
+      </details>
+    ))}
+  </div>
+</Base>
+
+<script>
+  // Ouvre le bon univers quand on arrive par un lien du menu, par exemple /univers/#ghostline
+  const ouvrir = () => {
+    const bande = location.hash && document.querySelector(`details${location.hash}`);
+    if (bande) bande.open = true;
+  };
+  addEventListener('hashchange', ouvrir);
+  ouvrir();
+</script>
+
+<style>
+  .bandes { background: var(--noir); color: var(--blanc); }
+  h1 { font-size: var(--taille-titre-2); letter-spacing: -0.015em; }
+  header p { margin-top: 1rem; font-size: var(--taille-intro); line-height: 1.5; color: var(--gris-clair); }
+
+  #editeur { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #ffffff40; scroll-margin-top: 6rem; }
+  #editeur p { margin: 0 0 1.1rem; font-size: 1rem; }
+  #editeur strong { display: block; margin-bottom: 0.3rem; font: 700 1.125rem/1.3 var(--police-titre); color: var(--blanc); }
+
+  details { position: relative; overflow: hidden; background: var(--fond); }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline-offset: -6px; }
+  summary :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--cadrage); transition: filter 400ms; }
+  /* Voile sombre, léger quand la bande est fermée, plus fort derrière le texte */
+  summary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#00000080, transparent 25% 50%, #000000b3); transition: background-color 400ms; }
+  details[open] summary::after { background-color: color-mix(in srgb, var(--fond) 78%, transparent); }
+  summary:hover::after { background-color: #ffffff1a; }
+  .bandes h2 { position: relative; z-index: 1; font-size: clamp(1.875rem, 1.2rem + 2.2vw, 3.5rem); line-height: 1; transition: color 300ms; }
+  .bandes :is(summary:hover, details[open]) h2 { color: var(--couleur); }
+
+  /* Le « + » invite à ouvrir la bande. Il devient une croix quand elle est ouverte. */
+  .plus { position: relative; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 2px solid var(--blanc); border-radius: 50%; font-size: 1.125rem; transition: rotate 400ms cubic-bezier(0.2, 0.7, 0.2, 1), background var(--rapide), color var(--rapide), border-color var(--rapide); }
+  .plus :global(.icone) { vertical-align: 0; }
+  summary:hover .plus { background: var(--blanc); color: var(--noir); }
+  details[open] .plus { rotate: 135deg; border-color: var(--couleur); color: var(--couleur); }
+  details[open] summary:hover .plus { background: transparent; }
+
+  .texte { position: relative; z-index: 1; font-size: 1rem; line-height: 1.5; }
+  .texte > :global(ul) { margin-top: 1rem; padding-left: 1.2rem; list-style: square; }
+  .texte > :global(ul li::marker) { color: var(--couleur); }
+  .texte > :global(.bouton) { margin-top: 1.5rem; }
+  .texte > :global(p + p) { margin-top: 0.75rem; }
+  .accroche { font: 700 1.25rem/1.35 var(--police-titre); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] .texte { animation-name: arriver; animation-duration: 450ms; animation-delay: 250ms; animation-fill-mode: both; }
+  }
+  @keyframes arriver { from { opacity: 0; translate: 0 1rem; } }
+
+  /* Téléphone et tablette, des bandes empilées sur toute la largeur */
+  @media (max-width: 59.99rem) {
+    header { padding: calc(var(--hauteur-menu) + 2rem) var(--marge-page) 2.5rem; }
+    header p { max-width: 36rem; }
+    summary { display: flex; align-items: flex-end; justify-content: space-between; min-height: 11rem; padding: 1.25rem var(--marge-page); }
+    .texte { max-width: 44rem; padding: 0.25rem var(--marge-page) 2.5rem; }
+    details { scroll-margin-top: -2rem; }
+  }
+
+  /* Ordinateur, des bandes de haut en bas */
+  @media (min-width: 60rem) {
+    .bandes { display: flex; height: 100svh; min-height: 38rem; }
+    header { flex: 0 0 clamp(19rem, 27vw, 34rem); display: flex; flex-direction: column; padding: calc(var(--hauteur-menu) + clamp(1rem, 4vh, 3rem)) clamp(1.5rem, 2.5vw, 3rem) 2rem var(--marge-page); }
+    details { flex: 1 1 0; min-width: 0; scroll-margin-top: 10rem; transition: flex-grow 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+    details[open] { flex-grow: 4.5; }
+    summary { position: absolute; inset: 0; }
+    summary::after { background-image: linear-gradient(90deg, #000000a6, transparent 8rem), linear-gradient(#00000099, transparent 25% 60%, #00000099); }
+    /* Le nom se lit de bas en haut */
+    .bandes h2 { position: absolute; left: clamp(1rem, 1.6vw, 2rem); bottom: 6.75rem; writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
+    .plus { position: absolute; left: clamp(1rem, 1.6vw, 2rem); bottom: 2.75rem; }
+    .texte { position: absolute; left: clamp(5rem, 7vw, 8.5rem); right: 0; bottom: 0; max-height: calc(100% - var(--hauteur-menu)); padding: 1rem 2rem 2.75rem 0; overflow-y: auto; scrollbar-width: thin; }
+    .texte > :global(*) { max-width: 40rem; }
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import Base from '../mises-en-page/Base.astro';
+import Bouton from '../composants/Bouton.astro';
+import textes from '../textes/commun.json';
+const t = textes.erreur404;
+---
+<Base titre={`${t.titre} | Bloodman`} description={t.texte} indexer={false} surFondSombre>
+  <section class="sombre">
+    <div class="contenu">
+      <h1>{t.titre}</h1>
+      <p>{t.texte}</p>
+      <Bouton href="/">{t.bouton}</Bouton>
+    </div>
+  </section>
+</Base>
+<style>
+  section { display: grid; align-items: center; min-height: 85svh; padding-block: var(--hauteur-menu); background: var(--noir); color: var(--blanc); }
+  h1 { font-size: var(--taille-univers); }
+  p { max-width: 32rem; margin-block: 1.5rem 2.5rem; font-size: var(--taille-intro); }
+</style>

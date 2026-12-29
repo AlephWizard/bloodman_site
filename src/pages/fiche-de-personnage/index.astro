@@ -1,0 +1,298 @@
+---
+// Fiche à remplir en ligne. Son organisation suit la fiche PDF de Bloodman.
+import Base from '../../mises-en-page/Base.astro';
+import Icone from '../../composants/Icone.astro';
+import Logo from '../../assets/bloodman.svg';
+import caracs from '../../data/caracteristiques.json';
+import t from '../../textes/fiche.json';
+---
+<Base titre={t.titreGoogle} description={t.description}>
+  <div class="page">
+    <header class="ecran">
+      <div>
+        <h1>{t.titre}</h1>
+        <p>{t.texte}</p>
+      </div>
+      <div class="actions">
+        <button class="bouton" type="button" id="enregistrer">{t.enregistrer}</button>
+        <button class="bouton contour" type="button" id="ouvrir">{t.ouvrir}</button>
+        <input type="file" id="fichier" accept=".json,application/json" hidden />
+        <button class="bouton contour" type="button" id="imprimer">{t.imprimer}</button>
+        <a href="/bloodman-fiche-de-personnage.pdf" download>{t.telecharger}</a>
+        <button class="effacer" type="button" id="effacer">{t.effacer}</button>
+        <p class="message" id="message" role="status"></p>
+      </div>
+    </header>
+
+    <form id="fiche" autocomplete="off">
+      <div class="titre-fiche"><Logo role="img" aria-label="Bloodman" /><span>Feuille de personnage</span></div>
+
+      <div class="identite">
+        <label>Nom <input name="nom" /></label>
+        <label>Archétype <input name="archetype" /></label>
+        <label>Vice <input name="vice" /></label>
+        <label>États <input name="etats" /></label>
+        <div class="jauges">
+          <fieldset><legend><Icone nom="heart-pulse" />Vie</legend><input name="pv" inputmode="numeric" aria-label="Points de vie actuels" /> / <input name="pv-max" readonly aria-label="Points de vie maximum, calculés" /> max</fieldset>
+          <fieldset><legend><Icone nom="bolt" />Puissance</legend><input name="pp" inputmode="numeric" aria-label="Points de puissance actuels" /> / <input name="pp-max" readonly aria-label="Points de puissance maximum, calculés" /> max</fieldset>
+        </div>
+        <p class="ecran">{t.calcul}</p>
+      </div>
+
+      <fieldset class="caracs">
+        <legend>Caractéristiques</legend>
+        <p class="ecran compteur" aria-live="polite"><strong id="reste">140</strong> points restants sur 410</p>
+        <progress class="ecran" id="jauge" max="410" value="270" aria-hidden="true"></progress>
+        <ul>
+          {caracs.map((c) => (
+            <li>
+              <span class="xp">XP {[1, 2, 3].map((n) => <input type="checkbox" name={`xp-${c.code}-${n}`} aria-label={`${c.nom}, case d'expérience ${n}`} />)}</span>
+              <input class="valeur" type="number" min="30" max="65" value="30" name={c.code} id={c.code} />
+              <label for={c.code}><Icone nom={c.icone} />{c.nom} <small>{c.code}</small></label>
+              <span class="bonus" data-code={c.code}></span>
+            </li>
+          ))}
+        </ul>
+        <label class="choix">Bonus d'archétype (+5 %)
+          <select name="bonus"><option value="">Aucun</option>{caracs.map((c) => <option value={c.code}>{c.nom}</option>)}</select>
+        </label>
+        <p class="ecran avis" id="avis" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="capacites">
+        <label class="noir">Aptitudes <textarea name="aptitudes"></textarea></label>
+        <label class="noir">Pouvoirs <textarea name="pouvoirs"></textarea></label>
+      </div>
+
+      <div class="equipement">
+        <label>Armes et dégâts (DEG) <textarea name="armes"></textarea></label>
+        <label>Projectiles <input name="projectiles" /></label>
+        <label>Protections et points d'armure (PA) <textarea name="protections"></textarea></label>
+        <label>Objets divers <textarea name="objets"></textarea></label>
+      </div>
+
+      <div class="description">
+        <label>Description physique <textarea name="description"></textarea></label>
+        <div class="ligne">
+          <label>Origine <input name="origine" /></label><label>Poids <input name="poids" /></label><label>Taille <input name="taille" /></label><label>Âge <input name="age" /></label><label>XP Voyage <input name="xp-voyage" /></label>
+        </div>
+        <label>Historique <textarea name="historique"></textarea></label>
+      </div>
+
+      <label class="notes">Notes <textarea name="notes"></textarea></label>
+    </form>
+  </div>
+</Base>
+
+<script>
+  const fiche = document.querySelector('#fiche');
+  const CLE = 'bloodman-fiche'; // nom de la sauvegarde dans le navigateur
+  const CODES = [...fiche.querySelectorAll('.valeur')].map((c) => c.name);
+
+  // Recalcule les points restants, le bonus d'archétype et les avertissements
+  const calculer = () => {
+    const total = CODES.reduce((somme, code) => somme + Number(fiche.elements[code].value), 0);
+    const reste = 410 - total;
+    document.querySelector('#reste').textContent = reste;
+    document.querySelector('#jauge').value = total;
+    document.querySelector('.compteur').classList.toggle('depasse', reste < 0);
+
+    const bonus = fiche.elements.bonus.value;
+    fiche.querySelectorAll('.bonus').forEach((b) => { b.textContent = b.dataset.code === bonus ? '+5 %' : ''; });
+
+    // Vie max = Physique ÷ 5, Puissance max = Esprit ÷ 5, arrondis, bonus d'archétype compris
+    const maximum = (code) => {
+      const valeur = Number(fiche.elements[code].value);
+      return valeur ? Math.round((valeur + (bonus === code ? 5 : 0)) / 5) : '';
+    };
+    fiche.elements['pv-max'].value = maximum('PHY');
+    fiche.elements['pp-max'].value = maximum('ESP');
+
+    const hors = CODES.filter((code) => !fiche.elements[code].checkValidity() || fiche.elements[code].value === '');
+    document.querySelector('#avis').textContent = hors.length ? `Valeur conseillée entre 30 et 65. À voir avec votre MJ pour ${hors.join(', ')}.` : '';
+  };
+
+  // Lit tous les champs de la fiche
+  const lire = () => {
+    const donnees = {};
+    [...fiche.elements].forEach((c) => { if (c.name) donnees[c.name] = c.type === 'checkbox' ? c.checked : c.value; });
+    return donnees;
+  };
+
+  // Vide la fiche, puis remet les valeurs données
+  const remplir = (donnees) => {
+    fiche.reset();
+    Object.entries(donnees).forEach(([nom, valeur]) => {
+      const champ = fiche.elements.namedItem(nom);
+      if (champ) champ[champ.type === 'checkbox' ? 'checked' : 'value'] = valeur;
+    });
+    calculer();
+  };
+
+  // Garde la fiche dans le navigateur. S'il refuse, elle reste utilisable.
+  const memoriser = () => { try { localStorage.setItem(CLE, JSON.stringify(lire())); } catch {} };
+  const restaurer = () => {
+    try {
+      const donnees = JSON.parse(localStorage.getItem(CLE));
+      if (donnees) remplir(donnees);
+    } catch {}
+  };
+
+  const message = (texte) => { document.querySelector('#message').textContent = texte; };
+
+  // Télécharge la fiche dans un petit fichier. Rien ne passe par internet.
+  document.querySelector('#enregistrer').addEventListener('click', () => {
+    const nom = fiche.elements.nom.value.trim();
+    const contenu = JSON.stringify({ jeu: 'Bloodman', version: 1, fiche: lire() }, null, 2);
+    const lien = document.createElement('a');
+    lien.href = URL.createObjectURL(new Blob([contenu], { type: 'application/json' }));
+    // Le nom du fichier perd ses accents et ses caractères spéciaux
+    const simple = nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    lien.download = `bloodman-${simple || 'personnage'}.json`;
+    lien.click();
+    setTimeout(() => URL.revokeObjectURL(lien.href), 1000);
+    message(`Fiche enregistrée dans ${lien.download}, avec vos téléchargements.`);
+  });
+
+  // Relit un fichier enregistré par le bouton précédent
+  const fichier = document.querySelector('#fichier');
+  document.querySelector('#ouvrir').addEventListener('click', () => fichier.click());
+  fichier.addEventListener('change', async () => {
+    const choisi = fichier.files[0];
+    fichier.value = ''; // permet de rouvrir le même fichier
+    if (!choisi) return;
+    try {
+      const { jeu, fiche: donnees } = JSON.parse(await choisi.text());
+      if (jeu !== 'Bloodman' || !donnees || typeof donnees !== 'object') throw new Error();
+      if (!confirm('Ouvrir cette fiche ? Elle remplacera celle qui est affichée.')) return;
+      remplir(donnees);
+      memoriser();
+      message(`${choisi.name} est ouvert.`);
+    } catch {
+      message("Ce fichier n'est pas une fiche Bloodman. Choisissez un fichier .json enregistré ici.");
+    }
+  });
+
+  fiche.addEventListener('input', () => { calculer(); memoriser(); message(''); });
+  fiche.addEventListener('submit', (e) => e.preventDefault());
+  document.querySelector('#imprimer').addEventListener('click', () => print());
+  // Le PDF prend le nom du personnage
+  const titrePage = document.title;
+  addEventListener('beforeprint', () => { document.title = ['Bloodman', fiche.elements.nom.value.trim()].filter(Boolean).join(' - '); });
+  addEventListener('afterprint', () => { document.title = titrePage; });
+  document.querySelector('#effacer').addEventListener('click', () => {
+    if (!confirm('Effacer toute la fiche ?')) return;
+    fiche.reset();
+    try { localStorage.removeItem(CLE); } catch {}
+    calculer();
+  });
+
+  calculer();
+  restaurer();
+</script>
+
+<style>
+  /* La fiche occupe toute la largeur de l'écran */
+  .page { padding: calc(var(--hauteur-menu) + 2rem) clamp(1.25rem, 2.5vw, 3rem) var(--espace-section); }
+  :global(body:has(#fiche) .entete) { padding-inline: clamp(1.25rem, 2.5vw, 3rem); }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 3rem; margin-bottom: 1.75rem; }
+  h1 { font-size: var(--taille-titre-2); }
+  header p { max-width: 40rem; margin-top: 0.5rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; }
+
+  .actions > a, .effacer { padding: 0.6rem 0.4rem; border: 0; background: none; color: inherit; font: 500 1rem/1.3 var(--police-titre); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+  .effacer { color: var(--rouge); }
+  .message { flex-basis: 100%; min-height: 1.5em; margin: 0; }
+
+  form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .titre-fiche { display: none; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  label, legend { font: 700 1rem var(--police-titre); }
+  legend { padding: 0; }
+  legend :global(.icone), .caracs label :global(.icone) { margin-right: 0.45em; }
+  #fichier { display: none; }
+  input:not([type='checkbox'], [type='file']), textarea, select { display: block; width: 100%; margin-top: 0.3rem; padding: 0.55rem 0.7rem; border: 1px solid #77776f; border-radius: 0.4rem; background: var(--blanc); color: var(--encre); font: 400 1.0625rem/1.4 var(--police-texte); }
+  textarea { min-height: 6rem; resize: vertical; field-sizing: content; }
+
+  .identite { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem 1.25rem; padding: 1.25rem 1.5rem 1.5rem; background: var(--encre); color: var(--blanc); }
+  .identite :focus-visible { outline-color: var(--blanc); }
+  .identite p { grid-column: 1 / -1; margin-top: -0.4rem; font-size: var(--taille-petit); color: var(--gris-clair); }
+  .jauges { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
+  .jauges fieldset { white-space: nowrap; }
+  .jauges input:not([type='checkbox']) { display: inline-block; width: 3.5rem; padding-inline: 0.3rem; text-align: center; }
+
+  .jauges input[readonly] { border-color: var(--blanc); background: transparent; color: var(--blanc); font-weight: 700; }
+
+  .caracs legend { font-size: 1.25rem; }
+  .compteur strong { font: 700 1.75rem var(--police-titre); }
+  progress { display: block; width: 100%; height: 0.4rem; appearance: none; border: 0; background: var(--filet); }
+  progress::-webkit-progress-bar { background: var(--filet); }
+  progress::-webkit-progress-value { background: var(--encre); }
+  progress::-moz-progress-bar { background: var(--encre); }
+  .depasse, .avis { color: var(--rouge); }
+  .caracs ul { margin-block: 0.75rem 1.25rem; }
+  .caracs li { display: grid; grid-template-columns: 3.75rem 1fr auto auto; align-items: center; gap: 0.6rem; padding-block: 0.35rem; border-bottom: 1px solid var(--filet); }
+  .caracs li .valeur { grid-area: 1 / 1; margin: 0; border: 2px solid var(--encre); padding: 0.3rem; font: 700 1.25rem var(--police-titre); text-align: center; }
+  .caracs li label { grid-area: 1 / 2; }
+  .caracs li .bonus { grid-area: 1 / 3; }
+  .caracs li .xp { grid-area: 1 / 4; }
+  .xp { display: flex; align-items: center; gap: 0.3rem; font-size: 0.875rem; }
+  .xp input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--encre); }
+  small { margin-left: 0.2rem; color: var(--gris-texte); font-weight: 500; }
+  .bonus { color: var(--rouge); font: 700 1rem var(--police-titre); white-space: nowrap; }
+
+  .capacites, .equipement, .description { display: grid; gap: 1.25rem; align-content: start; }
+  .ligne { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 1rem; }
+  .noir { background: var(--encre); color: var(--blanc); text-align: center; padding-top: 0.35rem; }
+  .noir textarea { min-height: 13rem; border-color: var(--encre); }
+
+  /* Tablette, deux colonnes */
+  @media (min-width: 48rem) {
+    form { grid-template-columns: 1fr 1fr; }
+    .identite, .description { grid-column: 1 / -1; }
+    .notes { grid-column: 1 / -1; }
+    .capacites { grid-template-rows: 1fr 1fr; align-content: stretch; }
+    .noir { display: flex; flex-direction: column; }
+    .noir textarea { flex: 1; }
+    .equipement { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Ordinateur, trois colonnes et l'identité en bandeau */
+  @media print, (min-width: 75rem) {
+    form { grid-template-columns: minmax(25rem, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); }
+    .identite { grid-column: 1 / -1; }
+    .capacites { grid-template-rows: 1fr 1fr; align-content: stretch; }
+    .noir { display: flex; flex-direction: column; }
+    .noir textarea { flex: 1; }
+    .identite { grid-template-columns: repeat(4, 1fr) auto; }
+    .jauges { flex-wrap: nowrap; }
+    .equipement { grid-column: auto; grid-template-columns: 1fr; grid-template-rows: 1.2fr auto 1fr 1.4fr; align-content: stretch; }
+    .equipement label { display: flex; flex-direction: column; }
+    .equipement textarea { flex: 1; }
+    .description { grid-column: 1 / 3; grid-template-columns: 1fr 1fr; }
+    .description .ligne { grid-column: 1 / -1; grid-row: 1; }
+    .notes { grid-column: 3; display: flex; flex-direction: column; }
+    .notes textarea { flex: 1; }
+  }
+
+  /* Impression. Même mise en page que l'écran, sur une feuille A4 en paysage.
+     Une fiche très remplie continue sur une deuxième feuille. */
+  @media print {
+    @page { size: A4 landscape; margin: 8mm; }
+    :global(html) { font-size: 9.5px; }
+    :global(.entete), :global(body > footer), :global(.lien-evitement), .ecran, .choix { display: none !important; }
+    .page { padding: 0; }
+    form { grid-template-rows: auto auto 1fr auto; gap: 3mm 5mm; min-height: 192mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .titre-fiche { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; font: 500 1.7rem var(--police-titre); }
+    .titre-fiche :global(svg) { width: 48mm; height: auto; }
+    .identite { padding: 3mm 4mm; }
+    .capacites, .equipement, .description { gap: 2.5mm; }
+    label, legend { font-size: 1.15rem; }
+    input:not([type='checkbox']), textarea { padding: 1mm 1.5mm; font-size: 1.2rem; }
+    textarea, .noir textarea { min-height: 14mm; resize: none; }
+    .caracs ul { margin-bottom: 0; }
+    .caracs li { padding-block: 1mm; }
+    .caracs li .valeur { appearance: textfield; padding: 0.5mm 0; }
+    .caracs li .valeur::-webkit-inner-spin-button { display: none; }
+  }
+</style>

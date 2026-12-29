@@ -1,0 +1,10 @@
+{
+  "signature": "Bloodman, le jeu de rôle qui s'adapte à vos univers.",
+  "droits": "© Bloodman. Tous droits réservés. Les textes, illustrations et univers présents sur ce site ne peuvent pas être réutilisés sans autorisation.",
+  "licence": "Seul le texte des règles publiques est partagé sous licence Creative Commons BY-NC 4.0.",
+  "erreur404": {
+    "titre": "Échec critique",
+    "texte": "Cette page n'existe pas, ou alors elle a succombé à son vice.",
+    "bouton": "Relancer depuis l'accueil"
+  }
+}

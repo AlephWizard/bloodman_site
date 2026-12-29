@@ -1,0 +1,200 @@
+---
+// Arthur face au précipice. Le visiteur lance le dé, puis Arthur saute ou tombe.
+import Icone from '../Icone.astro';
+import Silhouette from './Silhouette.astro';
+import textes from '../../textes/accueil.json';
+const t = textes.exemple;
+const cases = Array.from({ length: 100 }, (_, i) => i + 1);
+---
+<section class="jet sombre" data-valeur={t.valeur} data-issues={JSON.stringify(t.issues)} data-relance={t.boutonRelance}>
+  <div class="contenu">
+    <div>
+      <h2>{t.titre}</h2>
+      <p class="texte">{t.texte}</p>
+      <div class="resultat">
+        <strong class="nombre" hidden></strong>
+        <p aria-live="polite"><b class="issue">{t.question}</b><span class="suite"></span></p>
+      </div>
+      <button class="bouton" type="button"><Icone nom="d100" /><span>{t.bouton}</span></button>
+    </div>
+    <div class="tableau" aria-hidden="true">
+      <div class="grille">
+        {cases.map((n) => <span class:list={{ reussi: n <= t.valeur, extreme: n <= 5 || n >= 96 }}>{n}</span>)}
+      </div>
+      <p class="legende"><span class="cle reussi"></span>Réussite, de 1 à {t.valeur}<span class="cle"></span>Échec, de {t.valeur + 1} à 100</p>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg class="falaises" viewBox="0 0 1000 200" preserveAspectRatio="none">
+      <path d="M0 0H400L392 28 404 60 386 100 396 140 378 200H0zM1000 0H600L611 34 597 70 615 112 603 150 622 200H1000z" />
+    </svg>
+    <div class="arthur"><Silhouette /></div>
+  </div>
+</section>
+
+<script>
+  import { dessiner, film, melanger, POSES } from '../../outils/silhouette.js';
+
+  const section = document.querySelector('.jet');
+  const bouton = section.querySelector('.bouton');
+  const cases = [...section.querySelectorAll('.grille span')];
+  const nombre = section.querySelector('.nombre');
+  const arthur = section.querySelector('.arthur');
+  const issues = JSON.parse(section.dataset.issues);
+  const valeur = Number(section.dataset.valeur);
+  const hasard = () => 1 + Math.floor(Math.random() * 100);
+
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Affiche une image du film. L'échelle donne le nombre de pixels par unité du dessin.
+  const corps = arthur.querySelector('.corps');
+  const nuage = arthur.querySelector('.nuages');
+  const grains = [...nuage.children];
+  const membres = [...arthur.querySelectorAll('[data-membre]')];
+  const DEPART = 0.22; // place d'Arthur au repos, en part de la largeur de l'écran
+  const afficher = ({ x, pose, hanche, bascule = 0, nuages = [] }, echelle) => {
+    const dessin = dessiner(pose, hanche);
+    membres.forEach((m) => m.setAttribute('d', dessin.traces[m.dataset.membre]));
+    corps.setAttribute('transform', `rotate(${bascule} 0 ${-dessin.hanche})`);
+    // La poussière reste sur place pendant qu'Arthur avance
+    nuage.setAttribute('transform', `translate(${-x} 0)`);
+    grains.forEach((g, i) => {
+      const n = nuages[i];
+      g.setAttribute('r', n?.rayon ?? 0);
+      if (n) { g.setAttribute('cx', n.x); g.setAttribute('cy', n.y); g.setAttribute('opacity', n.opacite); }
+    });
+    // La place est gardée en part de la largeur, pour rester juste si la fenêtre change
+    arthur.style.left = `${((x * echelle) / arthur.parentElement.clientWidth) * 100}%`;
+  };
+
+  // Joue une suite d'images et prévient quand elle est finie
+  let lecture = 0;
+  const jouer = (duree, image) => new Promise((fini) => {
+    const numero = ++lecture;
+    const debut = performance.now();
+    const suite = (maintenant) => {
+      if (numero !== lecture) return;
+      const t = Math.min(duree, (maintenant - debut) / 1000);
+      image(Math.max(0, t));
+      t < duree ? requestAnimationFrame(suite) : fini();
+    };
+    requestAnimationFrame(suite);
+  });
+
+  // Au repos, Arthur respire et jette parfois un œil au gouffre. Rien ne bouge s'il est hors de l'écran.
+  let visible = false;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(arthur.parentElement);
+  const attendre = () => {
+    const echelle = arthur.clientWidth / 120;
+    const x = (arthur.parentElement.clientWidth * DEPART) / echelle;
+    jouer(Infinity, (t) => {
+      if (!visible) return;
+      const souffle = Math.sin(t * 2.2);
+      const curieux = Math.max(0, Math.min(1, Math.sin(t * 0.9 - 1) * 4 - 2));
+      const pose = melanger(POSES.debout, POSES.regarde, curieux).map((a, i) => a + souffle * [0.8, 1, 2, -1, 2, 3, 3, -3, 3, 0, 0][i]);
+      afficher({ x, pose }, echelle);
+    });
+  };
+  if (!calme) attendre();
+
+  // Pendant que le dé roule, Arthur se met en position et piétine
+  const preparer = () => {
+    const echelle = arthur.clientWidth / 120;
+    const x = (arthur.parentElement.clientWidth * DEPART) / echelle;
+    arthur.animate([{ opacity: 0 }, { opacity: 1 }], 250);
+    jouer(30, (t) => {
+      const respire = POSES.pret.map((a, i) => a + Math.sin(t * 9) * [2, 3, 5, 3, 5, 9, 6, -9, 6, 0, 5][i]);
+      afficher({ x, pose: melanger(POSES.debout, respire, t / 0.5) }, echelle);
+    });
+  };
+
+  const sauter = (reussi) => {
+    const echelle = arthur.clientWidth / 120;
+    const zone = arthur.parentElement;
+    const largeur = zone.clientWidth / echelle;
+    const { duree, image } = film({ depart: largeur * DEPART, bordA: largeur * 0.4, bordB: largeur * 0.6, fond: zone.clientHeight / echelle, reussi });
+    if (calme) return Promise.resolve(afficher(image(duree), echelle));
+    return jouer(duree, (t) => afficher(image(t), echelle));
+  };
+
+  // Allume une seule case et affiche son numéro
+  const montrer = (n) => {
+    cases.forEach((c, i) => c.classList.toggle('tire', i + 1 === n));
+    nombre.hidden = false;
+    nombre.textContent = n;
+  };
+
+  // Réussite critique de 1 à 5, échec critique de 96 à 100
+  const lire = (n) => (n <= 5 ? issues.critique : n >= 96 ? issues.echecCritique : n <= valeur ? issues.reussite : issues.echec);
+
+  const finir = () => {
+    const n = hasard();
+    montrer(n);
+    // Arthur saute ou tombe, puis le texte donne le résultat
+    sauter(n <= valeur).then(() => {
+      section.querySelector('.issue').textContent = lire(n).titre;
+      section.querySelector('.suite').textContent = lire(n).texte;
+      section.classList.remove('lance');
+      bouton.querySelector('span').textContent = section.dataset.relance;
+      bouton.disabled = false;
+    });
+  };
+
+  bouton.addEventListener('click', () => {
+    bouton.disabled = true;
+    section.classList.add('lance');
+    if (calme) return finir();
+    preparer();
+    // La case allumée saute de plus en plus lentement avant de s'arrêter
+    let delai = 40;
+    const rouler = () => {
+      montrer(hasard());
+      delai *= 1.2;
+      setTimeout(delai < 240 ? rouler : finir, delai);
+    };
+    rouler();
+  });
+</script>
+
+<style>
+  .jet { padding-top: clamp(3.5rem, 6vw, 5.5rem); background: var(--rouge); color: var(--blanc); overflow: hidden; }
+  .contenu { display: grid; gap: 2.5rem clamp(3rem, 8vw, 8rem); align-items: center; }
+  .texte { max-width: 30rem; margin-top: 1rem; font-size: var(--taille-intro); line-height: 1.5; }
+  .resultat { display: flex; align-items: center; gap: 1.25rem; min-height: 5.5rem; margin-block: 1.25rem; }
+  .nombre { min-width: 1.75em; font: 700 4rem/1 var(--police-titre); font-variant-numeric: tabular-nums; }
+  .nombre[hidden] { display: none; }
+  .resultat p { max-width: 22rem; line-height: 1.4; transition: opacity var(--rapide); }
+  .lance .resultat p { opacity: 0; }
+  b { display: block; font: 700 1.3125rem/1.35 var(--police-titre); }
+  .bouton :global(.icone) { width: 1.6em; height: 1.3em; }
+  .lance .bouton :global(.icone) { animation-name: secouer; animation-duration: 0.35s; animation-iteration-count: infinite; }
+  @keyframes secouer { 25% { rotate: -14deg; translate: -2px -2px; } 75% { rotate: 14deg; translate: 2px 1px; } }
+
+  .tableau { width: 100%; max-width: 25rem; }
+  .grille { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+  .grille span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 3px; background: #0000002e; color: #ffffffd9; font: 500 clamp(0.6875rem, 2.6vw, 0.875rem) var(--police-titre); transition: background 250ms, color 250ms; }
+  .grille .reussi { background: #ffffffe6; color: var(--encre); }
+  .grille .extreme { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+  .grille .tire { background: var(--encre); color: var(--blanc); outline: 3px solid var(--blanc); z-index: 1; scale: 1.2; transition: none; }
+  .legende { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; margin-top: 1rem; font-size: var(--taille-petit); }
+  .cle { width: 0.9rem; height: 0.9rem; border-radius: 3px; background: #0000002e; }
+  .cle:not(:first-child) { margin-left: 0.75rem; }
+  .cle.reussi { background: var(--blanc); }
+  @media (min-width: 60rem) { .contenu { grid-template-columns: 1fr auto; } .tableau { width: 25rem; } }
+
+  /* Le précipice */
+  .scene { position: relative; clip-path: inset(-20rem 0 0); height: clamp(7rem, 12vw, 10rem); margin-top: clamp(8rem, 15vw, 13rem); }
+  .falaises { width: 100%; height: 100%; fill: var(--encre); }
+  .arthur { position: absolute; left: 22%; bottom: 100%; width: clamp(6.25rem, 11vw, 10rem); translate: -50% 0; }
+  /* Sur téléphone, le précipice passe juste sous le bouton et la grille en dessous */
+  @media (max-width: 59.99rem) {
+    .jet { display: grid; }
+    .contenu { display: contents; }
+    .contenu > div:first-child { padding-inline: var(--marge-page); }
+    .tableau { max-width: none; padding: 2rem var(--marge-page) 3rem; background: var(--encre); }
+    .grille, .legende { max-width: 25rem; margin-inline: auto; }
+    .scene { order: 1; }
+    .tableau { order: 2; }
+    .grille span:not(.reussi, .tire), .cle:not(.reussi) { background: var(--rouge); }
+  }
+</style>

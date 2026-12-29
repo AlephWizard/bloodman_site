@@ -1,0 +1,78 @@
+---
+// Sommaire. Fixe sur le côté sur ordinateur, repliable en haut de page sur téléphone.
+import liens from '../../data/liens.json';
+import textes from '../../textes/regles.json';
+const { sections } = Astro.props;
+---
+<details class="sommaire" open>
+  <summary>Sommaire</summary>
+  <nav aria-label="Sommaire des règles">
+    <ol>
+      {sections.map((s) => (
+        <li>
+          <a href={`#${s.adresse}`}>{s.court ?? s.titre}</a>
+          {s.sousTitres.length > 0 && <ol>{s.sousTitres.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>}
+        </li>
+      ))}
+      <li class="manuel"><a href={liens.amazon.bloodman}>{textes.boutonManuel}</a></li>
+    </ol>
+  </nav>
+</details>
+
+<script>
+  const sommaire = document.querySelector('.sommaire');
+  const ordinateur = matchMedia('(min-width: 60rem)');
+
+  // Ouvert sur ordinateur, replié sur téléphone
+  const adapter = () => { sommaire.open = ordinateur.matches; };
+  adapter();
+  ordinateur.addEventListener('change', adapter);
+
+  // Sur téléphone, un clic sur un lien referme le sommaire
+  sommaire.addEventListener('click', (e) => { if (e.target.closest('a') && !ordinateur.matches) sommaire.open = false; });
+
+  // Met en évidence la partie en cours de lecture. Le lien vers Amazon n'est pas une partie de la page.
+  const cibles = [...sommaire.querySelectorAll('a[href^="#"]')].map((lien) => ({ lien, titre: document.getElementById(decodeURIComponent(lien.hash.slice(1))) }));
+  let actuel;
+  const suivre = () => {
+    const passes = cibles.filter((c) => c.titre.getBoundingClientRect().top < 160);
+    const lien = (passes.at(-1) ?? cibles[0]).lien;
+    if (lien === actuel) return;
+    actuel = lien;
+    sommaire.querySelectorAll('.actif, [aria-current]').forEach((e) => { e.classList.remove('actif'); e.removeAttribute('aria-current'); });
+    lien.setAttribute('aria-current', 'true');
+    const groupe = lien.closest('nav > ol > li');
+    groupe.classList.add('actif');
+    // Garde le lien visible dans le sommaire, sans déplacer la page
+    if (ordinateur.matches) sommaire.scrollTo({ top: groupe.offsetTop - 120 });
+  };
+  addEventListener('scroll', suivre, { passive: true });
+  suivre();
+</script>
+
+<style>
+  .sommaire { font-size: 1rem; }
+  summary { font: 700 1.0625rem var(--police-titre); cursor: pointer; }
+  a { display: block; padding-block: 0.3rem; line-height: 1.35; text-decoration: none; }
+  a:hover { color: var(--rouge); }
+  nav > ol > li > a { font-weight: 600; }
+  nav > ol > li > a[aria-current], .actif > a { color: var(--rouge); }
+  ol ol { padding: 0.1rem 0 0.5rem 1rem; font-size: 0.9375rem; }
+  ol ol a { color: var(--gris-texte); }
+  ol ol a[aria-current] { color: var(--rouge); font-weight: 600; }
+
+  .manuel { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--filet); }
+
+  @media (max-width: 59.99rem) {
+    .sommaire { margin-top: 1rem; padding: 0.9rem 1.1rem; border: 1px solid var(--filet); }
+    nav { margin-top: 0.75rem; }
+    a { padding-block: 0.5rem; }
+    ol ol { display: none; }
+  }
+  @media (min-width: 60rem) {
+    .sommaire { position: sticky; top: var(--hauteur-menu); max-height: calc(100vh - var(--hauteur-menu)); padding-block: 2rem; overflow-y: auto; scrollbar-width: thin; }
+    summary { margin-bottom: 0.75rem; list-style: none; pointer-events: none; }
+    ol ol { display: none; }
+    .actif ol { display: block; }
+  }
+</style>

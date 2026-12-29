@@ -1,0 +1,6 @@
+---
+// Bouton-lien. Les variantes (contour, discord) sont dessinées dans src/styles/global.css.
+import Icone from './Icone.astro';
+const { href, variante = 'plein', icone } = Astro.props;
+---
+<a class:list={['bouton', variante]} href={href}>{icone && <Icone nom={icone} />}<slot /></a>

@@ -1,0 +1,11 @@
+[
+  { "code": "MEL", "nom": "Mêlée", "icone": "hand-fist", "texte": "Aptitude au combat rapproché, incluant la maîtrise des armes de corps à corps et la lutte." },
+  { "code": "VIS", "nom": "Visée", "icone": "crosshairs", "texte": "Compétence en combat à distance, englobant la précision, le tir et le lancer d'objets ou de projectiles." },
+  { "code": "ESP", "nom": "Esprit", "icone": "brain", "texte": "Représente la force mentale, la résistance psychologique, la puissance magique et la concentration." },
+  { "code": "PHY", "nom": "Physique", "icone": "dumbbell", "texte": "Définit l'endurance, la résistance physique, la force brute ainsi que les points de vie." },
+  { "code": "MOU", "nom": "Mouvement", "icone": "person-running", "texte": "Regroupe l'agilité, la vitesse, la prise de décision rapide, la souplesse et la coordination corporelle." },
+  { "code": "ADR", "nom": "Adresse", "icone": "hand", "texte": "Couvre la dextérité, la précision gestuelle, la minutie et la subtilité des mouvements." },
+  { "code": "PER", "nom": "Perception", "icone": "eye", "texte": "Renvoie aux capacités d'observation, d'intuition et de vigilance." },
+  { "code": "SOC", "nom": "Social", "icone": "comments", "texte": "Influence les interactions humaines à travers le charisme, la diplomatie, l'influence et la manipulation." },
+  { "code": "SAV", "nom": "Savoir", "icone": "book", "texte": "Concerne les connaissances, l'érudition, l'intelligence et la capacité de raisonnement." }
+]

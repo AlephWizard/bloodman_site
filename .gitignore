@@ -11,3 +11,10 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# Visuels sources lourds, à garder uniquement sur l'ordinateur
+src/assets/visuels/
+src/assets/*.jpg
+src/assets/*.gif
+src/assets/*.pdf
+src/assets/*.png

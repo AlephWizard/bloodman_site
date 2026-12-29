@@ -1,0 +1,41 @@
+---
+// Structure commune à toutes les pages
+import '../styles/global.css';
+import Menu from '../composants/Menu.astro';
+import PiedDePage from '../composants/PiedDePage.astro';
+// donnees : informations en plus pour Google, au format schema.org
+const { titre, description, surFondSombre = false, indexer = true, donnees } = Astro.props;
+const adresse = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/partage.jpg', Astro.site);
+const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Bloodman', url: Astro.site, inLanguage: 'fr' };
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    {indexer ? <link rel="canonical" href={adresse} /> : <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Aperçu quand on partage un lien sur Discord ou les réseaux -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bloodman" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={adresse} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(donnees ?? site)} />
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <Menu surFondSombre={surFondSombre} />
+    <main id="contenu"><slot /></main>
+    <PiedDePage />
+  </body>
+</html>

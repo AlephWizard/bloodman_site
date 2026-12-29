@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import Bouton from '../Bouton.astro';
+import coeur from '../../assets/images/coeur-blanc.webp';
+import liens from '../../data/liens.json';
+import textes from '../../textes/accueil.json';
+const t = textes.communaute;
+---
+<section class="sombre">
+  <div class="contenu">
+    <div>
+      <h2>{t.titre}</h2>
+      <p>{t.texte}</p>
+      <div class="rejoindre">
+        <Bouton href={liens.discord} icone="discord" variante="discord">{t.bouton}</Bouton>
+        <span>{t.age}</span>
+      </div>
+    </div>
+    <Image src={coeur} alt="" />
+  </div>
+</section>
+<style>
+  section { padding-block: clamp(4rem, 8vw, 7rem); background: var(--noir); color: var(--blanc); }
+  .contenu { display: grid; align-items: center; gap: 3rem; }
+  p { max-width: 32rem; margin-block: 1rem 1.75rem; font-size: var(--taille-intro); line-height: 1.5; }
+  .rejoindre { display: flex; align-items: center; gap: 1rem; }
+  span { font: 700 1.125rem var(--police-titre); }
+  img { width: min(60%, 21rem); height: auto; margin-inline: auto; }
+  @media (min-width: 48rem) { .contenu { grid-template-columns: 3fr 2fr; } img { width: min(100%, 16rem); } }
+</style>

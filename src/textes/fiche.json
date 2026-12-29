@@ -1,0 +1,12 @@
+{
+  "titreGoogle": "Fiche de personnage de jeu de rôle à remplir | Bloodman",
+  "description": "Remplissez gratuitement votre fiche de personnage de jeu de rôle Bloodman en ligne, puis imprimez-la. Fiche vierge en PDF à télécharger, sans compte.",
+  "titre": "Fiche de personnage",
+  "texte": "Remplissez votre fiche ici, puis enregistrez-la dans un fichier pour la retrouver plus tard ou l'envoyer à votre MJ. Tout reste sur votre appareil, sans compte.",
+  "calcul": "Vie max et Puissance max se calculent seules, soit Physique ÷ 5 et Esprit ÷ 5, arrondis, bonus d'archétype compris.",
+  "imprimer": "Imprimer ou PDF",
+  "telecharger": "Fiche vierge (PDF)",
+  "effacer": "Tout effacer",
+  "enregistrer": "Enregistrer ma fiche",
+  "ouvrir": "Ouvrir une fiche"
+}

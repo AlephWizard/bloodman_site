@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import chapitres from '../data/chapitres.json';
+import Logo from '../assets/bloodman.svg';
+
+const { surFondSombre = false } = Astro.props;
+const livres = (await getCollection('univers')).sort((a, b) => a.data.ordre - b.data.ordre);
+const page = Astro.url.pathname;
+
+const entrees = [
+  { nom: 'Accueil', lien: '/' },
+  { nom: 'Règles', lien: '/regles/', sousMenu: chapitres.map((c) => ({ nom: c.court ?? c.titre, lien: `/regles/#${c.adresse}` })) },
+  { nom: 'Table virtuelle', lien: '/table-virtuelle/' },
+  { nom: 'Univers', lien: '/univers/', sousMenu: livres.map((l) => ({ nom: l.data.nom, lien: `/univers/#${l.id}` })) },
+  { nom: 'Fiche de personnage', lien: '/fiche-de-personnage/' },
+];
+const actif = (lien) => (lien === '/' ? page === '/' : page.startsWith(lien));
+---
+<header class:list={['entete', { transparent: surFondSombre }]}>
+  <a class="marque" href="/" aria-label="Bloodman, accueil"><Logo aria-hidden="true" /></a>
+  <button class="ouvrir" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Menu principal">
+    <ul>
+      {entrees.map((e, i) => (
+        <li class:list={{ parent: e.sousMenu }}>
+          <a href={e.lien} aria-current={actif(e.lien) ? 'page' : undefined}>{e.nom}</a>
+          {e.sousMenu && (
+            <>
+              <button class="deplier" type="button" aria-expanded="false" aria-controls={`sous-menu-${i}`} aria-label={`Sous-menu ${e.nom}`}>
+                <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+              </button>
+              <ul class:list={['sous-menu', { long: e.sousMenu.length > 8 }]} id={`sous-menu-${i}`}>
+                {e.sousMenu.map((s) => <li><a href={s.lien}>{s.nom}</a></li>)}
+              </ul>
+            </>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const entete = document.querySelector('.entete');
+  const ouvrir = entete.querySelector('.ouvrir');
+  const depliers = entete.querySelectorAll('.deplier');
+
+  // Fond uni dès que l'on quitte le haut de la page
+  const surveiller = () => entete.classList.toggle('defile', scrollY > 40);
+  addEventListener('scroll', surveiller, { passive: true });
+  surveiller();
+
+  // Ouvre ou ferme le menu plein écran du téléphone
+  const basculerMenu = (ouvert) => {
+    entete.classList.toggle('ouvert', ouvert);
+    document.documentElement.style.overflow = ouvert ? 'hidden' : '';
+    ouvrir.setAttribute('aria-expanded', ouvert);
+    ouvrir.textContent = ouvert ? 'Fermer' : 'Menu';
+  };
+  ouvrir.addEventListener('click', () => basculerMenu(!entete.classList.contains('ouvert')));
+
+  // Déplie un sous-menu et referme les autres
+  const deplier = (choisi) => depliers.forEach((b) => {
+    b.setAttribute('aria-expanded', b === choisi && b.getAttribute('aria-expanded') === 'false');
+  });
+  depliers.forEach((b) => b.addEventListener('click', () => deplier(b)));
+
+  // Échap, clic à côté ou clic sur un lien referment tout
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { deplier(null); basculerMenu(false); } });
+  document.addEventListener('click', (e) => {
+    if (!entete.contains(e.target)) deplier(null);
+    if (e.target.closest('#menu a')) { deplier(null); basculerMenu(false); }
+  });
+  matchMedia('(min-width: 60rem)').addEventListener('change', () => basculerMenu(false));
+</script>
+
+<style>
+  .entete { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; height: var(--hauteur-menu); padding-inline: var(--marge-page); --fond: var(--blanc); --trait: var(--encre); color: var(--trait); background: var(--fond); border-bottom: 1px solid var(--filet); transition: background var(--rapide), color var(--rapide), border-color var(--rapide); }
+  /* En haut des pages sombres, le menu est blanc et sans fond. Dès que l'on défile, il passe en négatif. */
+  .entete.transparent:not(.defile) { --fond: var(--noir); --trait: var(--blanc); border-color: transparent; }
+  .entete.transparent:not(.defile, .ouvert) { background: transparent; }
+  .entete :focus-visible { outline-color: currentColor; }
+  .marque { position: relative; z-index: 2; padding-block: 0.75rem; transition: opacity var(--rapide), visibility var(--rapide); }
+  .marque :global(svg) { width: 9.5rem; height: auto; }
+  .marque :global(path) { fill: currentColor; }
+  /* Sur l'animation, le grand logo suffit */
+  .transparent:not(.defile, .ouvert) .marque { opacity: 0; visibility: hidden; }
+
+  nav a { text-decoration: none; font-family: var(--police-titre); font-weight: 500; }
+  button { font: 500 1.125rem var(--police-titre); color: inherit; background: none; border: 0; cursor: pointer; }
+  .deplier svg { transition: rotate var(--rapide); }
+  .deplier[aria-expanded='true'] svg { rotate: 180deg; }
+
+  /* Téléphone et tablette */
+  @media (max-width: 59.99rem) {
+    .ouvrir { position: relative; z-index: 2; min-height: 2.75rem; margin-right: -0.75rem; padding-inline: 0.75rem; }
+    nav { position: fixed; inset: 0; z-index: 1; padding: calc(var(--hauteur-menu) + 1.5rem) var(--marge-page) 3rem; background: var(--fond); overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity var(--rapide), visibility var(--rapide); }
+    .ouvert nav { visibility: visible; opacity: 1; }
+    nav > ul > li { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+    nav > ul > li > a { padding-block: 1rem; font-size: 1.75rem; font-weight: 700; }
+    .deplier { width: 3.5rem; margin-right: -1rem; }
+    .deplier svg { margin: auto; width: 18px; height: 12px; }
+    .sous-menu { grid-column: 1 / -1; display: none; padding-bottom: 1.25rem; }
+    .deplier[aria-expanded='true'] + .sous-menu { display: block; }
+    .sous-menu a { display: block; padding-block: 0.6rem; font-size: 1.1875rem; opacity: 0.8; }
+  }
+
+  /* Ordinateur */
+  @media (min-width: 60rem) {
+    .ouvrir { display: none; }
+    nav { margin-left: auto; }
+    nav > ul { display: flex; gap: 2.25rem; }
+    nav > ul > li { position: relative; display: flex; align-items: center; height: var(--hauteur-menu); }
+    nav > ul > li > a { padding-block: 0.5rem; border-bottom: 2px solid transparent; transition: border-color var(--rapide); }
+    nav > ul > li > a:hover, nav > ul > li > a[aria-current] { border-color: currentColor; }
+    .deplier { padding: 0.75rem 0.5rem; margin-right: -0.5rem; }
+    .sous-menu { position: absolute; top: 100%; right: -1.5rem; min-width: 16rem; padding-block: 0.75rem; background: var(--fond); box-shadow: 0 0.75rem 2rem #00000026; visibility: hidden; opacity: 0; transition: opacity var(--rapide), visibility var(--rapide); }
+    /* Une longue liste passe sur deux colonnes */
+    .sous-menu.long { columns: 2; column-gap: 0; }
+    .sous-menu li { break-inside: avoid; }
+    .parent:hover .sous-menu, .deplier[aria-expanded='true'] + .sous-menu { visibility: visible; opacity: 1; }
+    .sous-menu a { display: block; padding: 0.45rem 1.5rem; white-space: nowrap; }
+    .sous-menu a:hover { background: var(--trait); color: var(--fond); }
+  }
+</style>

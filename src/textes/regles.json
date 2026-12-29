@@ -1,0 +1,17 @@
+{
+  "titreGoogle": "Règles du jeu de rôle Bloodman, système D100 gratuit",
+  "description": "Lisez gratuitement les règles de Bloodman, un jeu de rôle générique au D100. Création de personnage, jets de dés, combat, états, expérience et aptitudes.",
+  "titre": "Les règles de Bloodman",
+  "texte": "Voici les règles de base du jeu de rôle Bloodman, en accès libre. Créez un personnage, lancez vos dés et menez vos premiers combats avec un seul système au D100.",
+  "licence": {
+    "titre": "Copier, modifier ou partager ces règles",
+    "nom": "Creative Commons BY-NC 4.0",
+    "adresse": "https://creativecommons.org/licenses/by-nc/4.0/deed.fr",
+    "avant": "Vous pouvez copier, modifier et distribuer ce texte dans le cadre de la licence",
+    "apres": "Citez Bloodman et son auteur, indiquez vos changements et n'en faites pas un usage commercial. Si vous publiez quelque chose, prévenez l'auteur, ça lui fera plaisir.",
+    "demande": "Pour tout autre usage, demandez l'accord de l'auteur",
+    "limite": "Les illustrations, les univers et les manuels ne sont pas concernés."
+  },
+  "manuel": "Envie d'aller plus loin ? Le manuel Bloodman vous attend.",
+  "boutonManuel": "En savoir plus"
+}

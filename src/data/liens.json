@@ -1,0 +1,15 @@
+{
+  "amazon": {
+    "bloodman": "https://www.amazon.fr/dp/B0FXNBZ6G2",
+    "ghostline": "https://www.amazon.fr/dp/B0GSVSNCMM",
+    "ragnarok": "https://www.amazon.fr/dp/B0H3SR8X8D",
+    "terre-mutante": "https://www.amazon.fr/dp/B0HVSVYTCM"
+  },
+  "discord": "https://disboard.org/fr/server/1297523483580043315",
+  "foundry": "https://github.com/AlephWizard/bloodman_foundryVTT",
+  "foundryManifeste": "https://raw.githubusercontent.com/AlephWizard/bloodman_foundryVTT/master/system.json",
+  "foundryAide": "https://github.com/AlephWizard/bloodman_foundryVTT/issues",
+  "github": "https://github.com/AlephWizard",
+  "letsRole": "https://lets-role.com/system/bloodman-23919",
+  "contact": "mailto:contact@bloodman.fr"
+}

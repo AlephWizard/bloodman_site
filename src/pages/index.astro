@@ -1,31 +1,17 @@
 ---
-// Page d'attente provisoire, en attendant la maquette Figma.
-import '../styles/global.css';
-import Logo from '../assets/bloodman.svg';
-
-const accroche = 'Le jeu de rôle au D100 arrive bientôt.';
+// Accueil. L'ordre des lignes ci-dessous est l'ordre des sections à l'écran.
+import Base from '../mises-en-page/Base.astro';
+import Arrivee from '../composants/accueil/Arrivee.astro';
+import Commencer from '../composants/accueil/Commencer.astro';
+import ExempleDeJet from '../composants/accueil/ExempleDeJet.astro';
+import SommaireDesRegles from '../composants/accueil/SommaireDesRegles.astro';
+import Communaute from '../composants/accueil/Communaute.astro';
+import textes from '../textes/accueil.json';
 ---
-
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bloodman</title>
-    <meta name="description" content={accroche} />
-    <link rel="canonical" href={Astro.site} />
-    <link rel="icon" href="data:," />
-  </head>
-  <body>
-    <main>
-      <h1><Logo class="logo" role="img" aria-label="Bloodman" /></h1>
-      <p>{accroche}</p>
-    </main>
-    <footer>
-      <p>
-        © Bloodman. Tous droits réservés. Les textes, illustrations et univers
-        présents dans ce dépôt ne peuvent pas être réutilisés sans autorisation.
-      </p>
-    </footer>
-  </body>
-</html>
+<Base titre={textes.titreGoogle} description={textes.description} surFondSombre>
+  <Arrivee />
+  <Commencer />
+  <ExempleDeJet />
+  <SommaireDesRegles />
+  <Communaute />
+</Base>

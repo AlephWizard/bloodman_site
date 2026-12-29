@@ -1,0 +1,26 @@
+{
+  "titreGoogle": "Bloodman sur table virtuelle | Foundry VTT et Let's Role",
+  "description": "Jouez au jeu de rôle Bloodman en ligne avec Foundry VTT ou Let's Role. Installation du système gratuit pour Foundry, liens GitHub et modules.",
+  "titre": "Table virtuelle",
+  "texte": "Vos joueurs sont loin ? Jouez à Bloodman en ligne, avec la fiche et les dés sur votre écran.",
+  "foundry": {
+    "titre": "Foundry VTT",
+    "texte": "Le système Bloodman pour Foundry VTT est disponible sur GitHub. Il est prévu pour la version 14.",
+    "etapes": [
+      "Ouvrez Foundry VTT, puis l'onglet « Systèmes de jeu ».",
+      "Cliquez sur « Installer un système ».",
+      "Collez l'adresse ci-dessous dans le champ du manifeste, puis lancez l'installation."
+    ],
+    "adresse": "Adresse du manifeste",
+    "copier": "Copier",
+    "copie": "Copié",
+    "depot": "Voir sur GitHub",
+    "aide": "Signaler un problème",
+    "modules": "Voir les autres modules"
+  },
+  "letsRole": {
+    "titre": "Let's Role",
+    "texte": "Le système Bloodman est publié sur Let's Role, une table virtuelle qui s'utilise directement dans le navigateur, sans rien installer.",
+    "bouton": "Voir Bloodman sur Let's Role"
+  }
+}

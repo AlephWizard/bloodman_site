@@ -1,0 +1,107 @@
+{
+  "titreGoogle": "Bloodman, jeu de rôle générique au D100 | Règles gratuites",
+  "description": "Découvrez Bloodman, un jeu de rôle français simple et flexible au D100. Règles gratuites, fiche de personnage et univers cyberpunk, viking ou post-apocalyptique.",
+  "arrivee": {
+    "sousTitreGoogle": "jeu de rôle générique au D100",
+    "texte": "Bloodman, un jeu de rôle simple et flexible au D100. Apprenez les règles une fois, puis jouez dans le monde que vous voulez.",
+    "boutonRegles": "Lire les règles",
+    "boutonUnivers": "Découvrir les univers"
+  },
+  "reglesUnifiees": {
+    "titre": [
+      "Des règles unifiées",
+      "pour des histoires illimitées"
+    ],
+    "points": [
+      {
+        "titre": "Un dé, une réponse",
+        "texte": "Ce système de jeu de rôle au D100 tient en une phrase. Lancez 1D100, et si le résultat est inférieur ou égal à votre caractéristique, c'est réussi."
+      },
+      {
+        "titre": "Un personnage à votre image",
+        "texte": "Créez votre personnage de JDR avec neuf caractéristiques, un archétype, un vice et 56 aptitudes. Tout le monde peut tenter un peu de tout."
+      },
+      {
+        "titre": "Un système qui s'adapte",
+        "texte": "Fantasy, horreur, science-fiction ou cyberpunk, ce jeu de rôle générique garde le même noyau de règles. Le maître du jeu l'ajuste à son univers."
+      }
+    ]
+  },
+  "premiersPas": {
+    "titre": [
+      "Faites vos",
+      "premiers pas"
+    ],
+    "etapes": [
+      {
+        "titre": "Découvrez le système",
+        "texte": "Les règles du jeu de rôle sont gratuites et se lisent aussi sur téléphone.",
+        "lien": "/regles/"
+      },
+      {
+        "titre": "Imaginez votre personnage",
+        "texte": "Répartissez 410 points, choisissez un archétype, puis donnez-lui un vice.",
+        "lien": "/fiche-de-personnage/"
+      },
+      {
+        "titre": "Partez à l'aventure",
+        "texte": "Choisissez le manuel de votre univers et réunissez votre table.",
+        "lien": "/univers/"
+      }
+    ]
+  },
+  "exemple": {
+    "titre": "Un exemple de jet au D100",
+    "texte": "Arthur veut sauter par-dessus le précipice. Il a 55 en Mouvement (MOU). Il doit donc faire 55 ou moins.",
+    "question": "Arthur va-t-il réussir ?",
+    "bouton": "Lancer le dé",
+    "boutonRelance": "Relancer le dé",
+    "valeur": 55,
+    "issues": {
+      "critique": {
+        "titre": "Arthur a réussi, réussite critique !",
+        "texte": "Il franchit le gouffre et gagne une action bonus."
+      },
+      "reussite": {
+        "titre": "Arthur a réussi",
+        "texte": "Il franchit le gouffre."
+      },
+      "echec": {
+        "titre": "Arthur n'a pas réussi",
+        "texte": "Il tombe dans le gouffre."
+      },
+      "echecCritique": {
+        "titre": "Arthur n'a pas réussi, échec critique !",
+        "texte": "Il tombe dans le gouffre et son vice prend le dessus."
+      }
+    }
+  },
+  "sommaire": {
+    "titre": "Tout le système, à portée de main",
+    "texte": "Les règles du jeu de rôle Bloodman en 18 chapitres, à lire gratuitement en ligne.",
+    "groupes": [
+      {
+        "id": "personnage",
+        "titre": "Créer son personnage"
+      },
+      {
+        "id": "des",
+        "titre": "Lancer les dés"
+      },
+      {
+        "id": "action",
+        "titre": "Combattre et explorer"
+      },
+      {
+        "id": "progression",
+        "titre": "Progresser"
+      }
+    ]
+  },
+  "communaute": {
+    "titre": "Rejoignez notre table de jeu sur Discord",
+    "texte": "Une question sur les règles, une partie de JDR à raconter ou l'idée d'un univers en particulier ? Venez en parler sur notre Discord, Le cercle des rôlistes disparus.",
+    "bouton": "Rejoindre Discord",
+    "age": "+18"
+  }
+}
